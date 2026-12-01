@@ -18,7 +18,7 @@
 }
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.45;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 88px;
   background-image:repeating-linear-gradient(135deg,transparent 0 22px,var(--bg2) 22px 44px);background-attachment:fixed}
 :root[data-world="candy"] body{background-image:radial-gradient(circle at 12px 12px,var(--bg2) 6px,transparent 7px);background-size:44px 44px}
 *{box-sizing:border-box}
@@ -128,6 +128,8 @@ label{font-weight:900}
 .review div{border-left:5px solid var(--bad);padding:4px 12px;white-space:pre-line}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:20}
 .modal[hidden]{display:none}
+.musik{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;width:54px;height:54px;border-radius:50%;background:var(--accent2);border:3px solid var(--fg);font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.musik[aria-pressed="false"]{background:var(--card);border-color:var(--line)}
 .modal .card{max-width:520px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px}
 svg.shape{vertical-align:middle;margin:4px 8px}
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
@@ -141,6 +143,7 @@ svg.shape{vertical-align:middle;margin:4px 8px}
 
 <div class="wrap" id="app"></div>
 <div id="modal" class="modal" hidden></div>
+<button id="musik" class="musik" aria-label="Musik latar" aria-pressed="true">🎵</button>
 
 <script>
 "use strict";
@@ -829,7 +832,7 @@ const WORLD={
 
 /* ============ SIMPAN PROGRES ============ */
 const KEY="asas2-save-v1";
-let S={profiles:{},active:null,sound:true,gone:[]};
+let S={profiles:{},active:null,sound:true,music:true,gone:[]};
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.profiles)S=Object.assign(S,j)}catch(e){}}
 function mergeIn(o){if(!o||!o.profiles)return;S.gone=uniq([...(S.gone||[]),...(o.gone||[])]);
   for(const id in o.profiles){const r=o.profiles[id],l=S.profiles[id];if(!l){S.profiles[id]=r;continue}
@@ -906,7 +909,7 @@ function renderHome(){
   const tot=SUBJECTS.reduce((a,s)=>a+starSum(p,s),0),totMax=SUBJECTS.reduce((a,s)=>a+s.stages.length*3,0);
   app.innerHTML=`<div class="top"><div><p class="tag muted">${w.name} · ${esc(rank(p.points))}</p><h2>Assalamu‘alaikum, ${esc(p.name)}!</h2></div>
    <div class="row"><span class="pill">${w.pt} ${p.points} poin</span><span class="pill">⭐ ${tot}/${totMax}</span>
-   <button class="iconbtn" id="snd" aria-label="Suara">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
+   <button class="iconbtn" id="snd" aria-label="Suara efek">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
   <div class="stripe"></div>
   <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Setiap pelajaran dibagi menjadi beberapa babak pendek. Tamatkan semua babak untuk menguasai seluruh materi ASAS.</p>
   <div class="card row spread"><div style="flex:1 1 200px"><b>Cara menjawab</b><p class="small muted">${p.mode==="isian"?"Ketik jawabanmu sendiri. Jawaban yang panjang tetap dipilih.":p.mode==="campur"?"Sebagian soal dipilih, sebagian diketik.":"Pilih satu jawaban A, B, C, atau D."}</p></div>
@@ -1022,8 +1025,41 @@ function openSync(){
   $("#muat").onclick=()=>{try{importCode($("#kode-in").value);$("#s-info").textContent="Progres berhasil dimuat.";$("#kode-out").value=exportCode();view=prof()?"home":"start";render()}catch(e){$("#s-info").textContent="Kode tidak dikenali. Pastikan kode disalin seluruhnya."}};
   $("#s-tutup").onclick=closeModal;
 }
+/* ============ MUSIK LATAR (dibuat langsung di perangkat, tanpa file) ============ */
+const SONGS={
+ moto:{bpm:140,bars:[[45,3],[41,4],[36,4],[43,4],[45,3],[41,4],[43,4],[40,4]],
+  lead:[[0,-1,2,-1,1,-1,2,3,-1,2,-1,1,2,-1,0,-1],[3,-1,2,-1,3,-1,2,1,-1,1,2,-1,3,-1,2,-1]],
+  bass:[0,-1,0,-1,0,-1,12,-1,0,-1,0,-1,0,-1,12,7],kick:[0,4,8,12],snare:[4,12],hat:[2,6,10,14,15],lw:"sawtooth",bw:"square"},
+ candy:{bpm:116,bars:[[48,4],[43,4],[45,3],[41,4],[48,4],[43,4],[41,4],[43,4]],
+  lead:[[0,-1,1,2,-1,2,3,-1,2,-1,1,-1,0,1,2,-1],[3,-1,2,3,-1,2,1,-1,2,-1,3,-1,2,1,0,-1]],
+  bass:[0,-1,-1,7,-1,-1,0,-1,0,-1,-1,7,-1,7,12,-1],kick:[0,8,10],snare:[4,12],hat:[2,6,10,14],lw:"triangle",bw:"triangle"}
+};
+const M={timer:null,step:0,next:0,out:null,nz:null};
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
+function mTone(t,n,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=hz(n);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(M.out);o.start(t);o.stop(t+d+.02)}
+function mNoise(t,d,v,f){if(!M.nz){M.nz=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const a=M.nz.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const s=AC.createBufferSource(),g=AC.createGain(),h=AC.createBiquadFilter();s.buffer=M.nz;h.type="highpass";h.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(h).connect(g).connect(M.out);s.start(t);s.stop(t+d+.02)}
+function mKick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(M.out);o.start(t);o.stop(t+.2)}
+function mStep(t){const sg=SONGS[document.documentElement.dataset.world==="candy"?"candy":"moto"],st=M.step%16,bar=Math.floor(M.step/16),b=sg.bars[bar%sg.bars.length],r=b[0];
+  const ch=[r+12,r+12+b[1],r+19,r+24],L=sg.lead[Math.floor(bar/4)%2][st],B=sg.bass[st],sd=60/sg.bpm/4;
+  if(L>=0)mTone(t,ch[L]+(bar%8>=4&&st>=8?12:0)*0,sd*1.8,sg.lw,sg.lw==="sawtooth"?.13:.3);
+  if(st%4===0&&sg.lw==="triangle")mTone(t,ch[(st/4)%3]+12,sd*3,"sine",.12);
+  if(B>=0)mTone(t,r-12+B,sd*1.6,sg.bw,sg.bw==="square"?.16:.42);
+  if(sg.kick.includes(st))mKick(t);if(sg.snare.includes(st))mNoise(t,.11,.32,1800);if(sg.hat.includes(st))mNoise(t,.035,.13,7000);
+  M.step++;M.next+=sd}
+function musicStart(){if(M.timer||!S.music||document.hidden||!audio())return;
+  if(!M.out){M.out=AC.createGain();const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=3200;M.out.connect(f).connect(AC.destination)}
+  M.out.gain.cancelScheduledValues(AC.currentTime);M.out.gain.setValueAtTime(.0001,AC.currentTime);M.out.gain.linearRampToValueAtTime(.16,AC.currentTime+.6);
+  M.next=AC.currentTime+.08;M.step=0;M.timer=setInterval(()=>{while(M.next<AC.currentTime+.18)mStep(M.next)},45)}
+function musicStop(){if(!M.timer)return;clearInterval(M.timer);M.timer=null;try{M.out.gain.cancelScheduledValues(AC.currentTime);M.out.gain.setTargetAtTime(.0001,AC.currentTime,.08)}catch(e){}}
+function musicUI(){const b=$("#musik");b.setAttribute("aria-pressed",String(!!S.music));b.textContent=S.music?"🎵":"🔕";b.title=S.music?"Musik menyala. Tekan untuk mematikan.":"Musik mati. Tekan untuk menyalakan."}
+$("#musik").onclick=()=>{S.music=!S.music;save();musicUI();if(S.music)musicStart();else musicStop()};
+document.addEventListener("pointerdown",()=>{if(S.music)musicStart()},true);
+document.addEventListener("keydown",()=>{if(S.music)musicStart()},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)musicStop();else if(S.music&&AC)musicStart()});
 /* ============ MULAI ============ */
-load();
+load();musicUI();
 if(prof()){view="home"}else{draftTheme="moto"}
 render();
 initCloud();
