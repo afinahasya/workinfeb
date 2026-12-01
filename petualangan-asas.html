@@ -130,6 +130,13 @@ label{font-weight:900}
 .modal[hidden]{display:none}
 .modal .card{max-width:520px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px}
 svg.shape{vertical-align:middle;margin:4px 8px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.seg button{padding:9px 18px;font-weight:900;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.typed{display:flex;gap:10px;flex-wrap:wrap}
+.typed input{flex:1 1 200px;font-size:22px;font-weight:900;min-height:58px;border-width:3px;background:var(--card)}
+.typed input.right{border-color:var(--ok);background:var(--okbg)}
+.typed input.wrong{border-color:var(--bad);background:var(--badbg)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -504,7 +511,7 @@ let S={profiles:{},active:null,sound:true,gone:[]};
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.profiles)S=Object.assign(S,j)}catch(e){}}
 function mergeIn(o){if(!o||!o.profiles)return;S.gone=uniq([...(S.gone||[]),...(o.gone||[])]);
   for(const id in o.profiles){const r=o.profiles[id],l=S.profiles[id];if(!l){S.profiles[id]=r;continue}
-    l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.t=r.t}
+    l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.mode=r.mode;l.t=r.t}
     for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={best:0,stars:0,plays:0,ok:[]}),b=r.subj[k];a.best=Math.max(a.best,b.best||0);a.stars=Math.max(a.stars,b.stars||0);a.plays=Math.max(a.plays,b.plays||0);a.ok=uniq([...(a.ok||[]),...(b.ok||[])])}}
   for(const id of S.gone)delete S.profiles[id];if(!S.profiles[S.active])S.active=Object.keys(S.profiles)[0]||null}
 let cloudRef=null,cloudTimer=null,cloudBusy=false,cloudOn=false;
@@ -524,6 +531,24 @@ function importCode(c){const o=JSON.parse(decodeURIComponent(escape(atob(c.trim(
 /* ============ SUARA ============ */
 let AC=null;
 function beep(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
+
+/* ============ MODE ISIAN: menilai jawaban yang diketik ============ */
+const AR=/[\u0600-\u06FF]/;
+function norm(s){return String(s).toLowerCase().replace(/[\u2212\u2013]/g,"-").replace(/\([^)]*\)/g," ").replace(/[^a-z0-9<>=+\-\s]/g,"").replace(/\s+/g," ").trim()}
+const isMath=n=>/[+=<>]/.test(n)||/\d\s*-\s*\d/.test(n);
+function key(s,sortable){const n=norm(s);if(isMath(n))return n.replace(/\s/g,"");const t=n.replace(/-/g," ").split(" ").filter(x=>x&&x!=="dan"&&x!=="atau");if(sortable)t.sort();return t.join(" ")}
+const sortable=c=>/ (dan|atau) /.test(c)&&!/\d/.test(c);
+function forms(c,so){const out=[key(c,so)];const m=String(c).match(/\(([^)]*)\)/);if(m)out.push(key(m[1],so));
+  const n=norm(c),u=n.match(/^(\d+) [a-z]+$/);if(u)out.push(u[1]);if(/^\d+$/.test(n)&&+n<100)out.push(terbilang(+n));
+  if(/^kelompok /.test(n))out.push(n.slice(9));return uniq(out.filter(Boolean))}
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return d[a.length][b.length]}
+function typable(q){const c=q.correct;if(AR.test(c))return false;const so=sortable(c),k=key(c,so);if(!k)return false;
+  if(norm(c).split(" ").length>4||k.length>28)return false;return !q.wrongs.some(w=>key(w,so)===k)}
+function checkTyped(q,text){const so=sortable(q.correct),t=key(text,so),ok=forms(q.correct,so),bad=q.wrongs.flatMap(w=>forms(w,so)).filter(w=>!ok.includes(w));
+  if(ok.includes(t))return true;if(bad.includes(t))return false;const c=ok[0];if(isMath(c)||/\d/.test(c))return false;
+  const has=(x,y)=>(" "+x+" ").includes(" "+y+" ");
+  if(has(t,c)&&!bad.some(w=>has(t,w)&&!has(c,w)))return true;
+  const d=lev(t,c);return c.length>=5&&d<=(c.length>=9?2:1)&&bad.every(w=>lev(t,w)>d)}
 
 /* ============ TAMPILAN ============ */
 let view="start",G=null,draftTheme="moto";
@@ -563,16 +588,19 @@ function renderHome(){
    <button class="iconbtn" id="snd" aria-label="Suara">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
   <div class="stripe"></div>
   <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Setiap putaran berisi soal yang diacak dari materi ASAS.</p>
+  <div class="card row spread"><div><b>Cara menjawab</b><p class="small muted">${p.mode==="isian"?"Ketik jawabanmu sendiri. Jawaban yang panjang tetap dipilih.":"Pilih satu jawaban A, B, C, atau D."}</p></div>
+   <div class="seg" role="group" aria-label="Cara menjawab"><button data-m="pilih" aria-pressed="${p.mode!=="isian"}">Pilihan</button><button data-m="isian" aria-pressed="${p.mode==="isian"}">✏️ Isian</button></div></div>
   <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{};const m=Math.min((d.ok||[]).length,poolSize(s)),pc=Math.round(m/poolSize(s)*100);
     return `<button class="subj" data-s="${s.id}"><span class="no">${w.unit} ${i+1}</span><span class="ico">${s.ico[ti]}</span><span class="nm">${s.name}</span>${starsHTML(d.stars||0)}
     ${s.gen?`<span class="small muted">${s.note}</span>`:`<div class="bar" aria-hidden="true"><span style="width:${pc}%"></span></div><span class="small muted">${m} dari ${poolSize(s)} soal sudah dikuasai</span>`}
     <span class="small muted">${d.plays?`Skor terbaik ${d.best}/${s.n} · ${d.plays} kali main`:"Belum dimainkan"}</span></button>`}).join("")}</div>
   <p class="small muted center">${cloudOn?"☁️ Progres tersimpan di akun dan di perangkat ini.":"💾 Progres tersimpan otomatis di perangkat ini."}</p>`;
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.s));
+  app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{p.mode=b.dataset.m;p.t=Date.now();save();render()});
   $("#snd").onclick=()=>{S.sound=!S.sound;save();render()};
   $("#menu").onclick=openMenu;
 }
-function build(item){const a=typeof item==="function"?item():item;const correct=a[1][0];return{q:a[0],opts:shuffle(uniq(a[1])),correct,exp:a[2]||"",vis:a[3]||""}}
+function build(item){const a=typeof item==="function"?item():item;const correct=a[1][0];return{q:a[0],opts:shuffle(uniq(a[1])),correct,wrongs:uniq(a[1]).filter(x=>x!==correct),exp:a[2]||"",vis:a[3]||""}}
 function startQuiz(id){
   const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={best:0,stars:0,plays:0,ok:[]});d.ok=d.ok||[];
   let qs=[];
@@ -585,25 +613,32 @@ function startQuiz(id){
 function setDone(d,k){return [0,1,2,3,4].filter(i=>d.ok.includes(k*5+i)).length}
 function renderQuiz(){
   const q=G.qs[G.i],w=W(),n=G.qs.length,pct=G.score/n*100,isAr=/[؀-ۿ]/.test(q.opts.join(""));
+  const isian=prof().mode==="isian",ty=isian&&typable(q),angka=/^\d+$/.test(norm(q.correct));
   app.innerHTML=`<div class="top"><button class="btn ghost" id="keluar">← Keluar</button><span class="pill">${w.pt} ${G.gained} poin</span></div>
   <div class="trackbox" aria-label="Kemajuan: ${G.score} benar"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
   <div class="card qcard"><span class="qno">${esc(G.s.name)} · Soal ${G.i+1} dari ${n}</span>
    ${q.vis?`<div class="visual">${q.vis}</div>`:""}
    <div class="qtext"${/[؀-ۿ]{4}/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
-   <div class="opts">${q.opts.map((o,i)=>`<button class="opt${isAr&&/[؀-ۿ]/.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>
+   ${ty?`<form class="typed" id="tf" autocomplete="off"><input type="text" id="jawab" ${angka?'inputmode="numeric"':""} maxlength="40" placeholder="Ketik jawabanmu di sini" aria-label="Jawabanmu" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Jawab</button></form><p class="small muted" id="th" role="alert"></p>`
+   :`${isian?'<p class="small muted">Jawaban soal ini panjang, jadi pilih salah satu.</p>':""}<div class="opts">${q.opts.map((o,i)=>`<button class="opt${isAr&&/[؀-ۿ]/.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>`}
    <div id="fb"></div></div>`;
+  if(ty){const inp=$("#jawab");$("#tf").onsubmit=e=>{e.preventDefault();if(inp.disabled)return;const t=inp.value.trim();if(!key(t,false)){$("#th").textContent="Ketik jawabanmu dahulu, ya.";inp.focus();return}
+    const ok=checkTyped(q,t);inp.disabled=true;$("#tf button").disabled=true;inp.classList.add(ok?"right":"wrong");resolve(ok,true)};try{inp.focus({preventScroll:true})}catch(e){}}
   $("#keluar").onclick=()=>{view="home";render()};
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
 }
 function answer(i){
-  const q=G.qs[G.i],w=W(),ok=q.opts[i]===q.correct,p=prof(),d=p.subj[G.s.id];
+  const q=G.qs[G.i],ok=q.opts[i]===q.correct;
   app.querySelectorAll("[data-o]").forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.correct)b.classList.add("right");else if(k===i)b.classList.add("wrong")});
-  if(ok){G.score++;G.combo++;const pts=10+(G.combo>=3?5:0);G.gained+=pts;p.points+=pts;if(!G.s.gen&&!d.ok.includes(q.key))d.ok.push(q.key);beep([[660,.1],[880,.18]]);
+  resolve(ok,false)}
+function resolve(ok,typed){
+  const q=G.qs[G.i],w=W(),p=prof(),d=p.subj[G.s.id];
+  if(ok){G.score++;G.combo++;const pts=10+(G.combo>=3?5:0)+(typed?5:0);G.gained+=pts;p.points+=pts;if(!G.s.gen&&!d.ok.includes(q.key))d.ok.push(q.key);beep([[660,.1],[880,.18]]);
     const n=G.qs.length,pct=G.score/n*100;$(".trackfill").style.width=pct+"%";$(".runner").style.left=Math.max(4,Math.min(pct,94))+"%";app.querySelector(".pill").textContent=`${w.pt} ${G.gained} poin`}
   else{G.combo=0;G.wrong.push(q);beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
   p.t=Date.now();save();
   const last=G.i===G.qs.length-1;
-  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):esc(w.no)}</b>${ok?"":`<span>Jawaban yang benar: <strong${/[؀-ۿ]/.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>
+  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(typed?" Bonus mengetik +5.":"")+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):esc(w.no)}</b>${ok?"":`<span>Jawaban yang benar: <strong${/[؀-ۿ]/.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>
    <div><button class="btn" id="next">${last?"Lihat hasil":"Lanjut →"}</button></div></div>`;
   const nb=$("#next");nb.onclick=()=>{if(last)finish();else{G.i++;render();window.scrollTo(0,0)}};nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
