@@ -490,15 +490,331 @@ const LIT=[
  q:[["Apa yang akan dilakukan Yusuf dan Kak Hamzah?",["menyeberang jalan raya","bermain bola","membeli es","naik sepeda"],"Mereka akan menyeberang jalan raya."],["Kapan mereka menyeberang jalan?",["siang hari sepulang sekolah","pagi hari sebelum sekolah","malam hari","sore hari setelah mengaji"],"Sepulang sekolah pada siang hari."],["Siapa yang menyeberang bersama Yusuf?",["Kak Hamzah","Ayah","Pak Guru","Pak Polisi"],"Yusuf bersama Kak Hamzah."],["Mengapa mereka menyeberang di zebra cross?",["karena lebih aman bagi pejalan kaki","karena lebih dekat ke warung","karena jalannya menurun","karena disuruh teman"],"Zebra cross adalah tempat menyeberang yang aman."],["Bagaimana cara Yusuf sebelum menyeberang?",["menunggu sejenak lalu menengok kanan, kiri, dan kanan lagi","langsung berlari","menutup mata","bermain HP"],"Itulah langkah 4T."]]}
 ];
 
+/* ---- Variasi tambahan: [nomor materi, soal, [benar, pengecoh...], penjelasan, gambar] ---- */
+const PPG=[0,0,1,2,5,3,3,7,7,31,6,6,8,9,9,9,9,11,11,11,10,10,12,13,14,15,17,20,17,21,16,22,24,23,24,25,25,27,26,28,29,30];
+const PPX=[
+[0,"Bhinneka Tunggal Ika adalah … bangsa Indonesia.",["semboyan","lagu kebangsaan","bendera","bahasa"],"Bhinneka Tunggal Ika adalah semboyan bangsa Indonesia."],
+[1,"Di kelasmu ada teman dari suku yang berbeda. Sikap yang tepat adalah … .",["tetap berteman dengan rukun","menjauhinya","mengejek sukunya","memilih-milih teman"],"Perbedaan tidak menghalangi kita untuk rukun."],
+[1,"Sikap yang tepat terhadap adanya perbedaan adalah saling … .",["menghargai","mengejek","memusuhi","menjauhi"],"Kita saling menghargai perbedaan."],
+[2,"Perhatikan gambar!\nPerbedaan ciri fisik kedua anak pada gambar terlihat pada … .",["bentuk rambut","hobi","sifat","agama"],"Satu berambut keriting, satu berambut lurus.","👩‍🦱 👩"],
+[2,"Perhatikan gambar!\nPerbedaan ciri fisik kedua anak pada gambar terlihat pada … .",["tinggi badan","kegemaran","sifat","bahasa"],"Satu anak tinggi, satu anak pendek.","<span style='font-size:76px'>🧍</span><span style='font-size:40px'>🧍</span>"],
+[3,"Temanmu berkulit lebih gelap daripada kamu. Sikapmu sebaiknya … .",["tetap berteman baik","mengejeknya","menjauhinya","menertawakannya"],"Warna kulit bukan alasan untuk membeda-bedakan teman."],
+[4,"Berikut ini yang termasuk ciri fisik adalah … .",["warna kulit","hobi","sifat","kegemaran"],"Warna kulit dapat dilihat langsung."],
+[4,"Rambut lurus, rambut ikal, dan rambut keriting adalah contoh keragaman ciri … .",["fisik","nonfisik","sifat","hobi"],"Bentuk rambut termasuk ciri fisik."],
+[4,"Tinggi badan dan bentuk wajah termasuk ciri … .",["fisik","nonfisik","sifat","kegemaran"],"Keduanya terlihat oleh mata."],
+[5,"Berikut ini yang termasuk ciri nonfisik adalah … .",["hobi","warna kulit","bentuk rambut","tinggi badan"],"Hobi tidak terlihat dari bentuk tubuh."],
+[5,"Rajin, ramah, dan pemalu adalah contoh keragaman … .",["sifat","bentuk tubuh","warna kulit","rambut"],"Sifat termasuk ciri nonfisik."],
+[6,"Di kelas ada teman yang berbahasa Sunda dan berbahasa Jawa. Kita harus saling … .",["menghormati","mengejek","menertawakan","bermusuhan"],"Setiap bahasa daerah patut dihormati."],
+[7,"Keragaman yang ada di sekitar kita harus kita … .",["hargai","ejek","jauhi","tertawakan"],"Keragaman adalah kekayaan bangsa."],
+[8,"Jumlah agama yang diakui di Indonesia ada … .",["6","4","5","7"],"Islam, Kristen, Katolik, Hindu, Buddha, Konghucu."],
+[8,"Berikut ini yang termasuk nama agama di Indonesia adalah … .",["Islam","Jawa","Sunda","Batak"],"Jawa, Sunda, dan Batak adalah nama suku."],
+[10,"Hari Raya Natal dirayakan oleh umat … .",["Kristen","Islam","Hindu","Buddha"],"Natal adalah hari besar umat Kristen dan Katolik."],
+[12,"Temanmu yang beragama Hindu sedang merayakan Nyepi. Sikapmu adalah … .",["menghormatinya","membuat keributan","mengejeknya","mengganggunya"],"Kita menghormati hari besar agama lain."],
+[12,"Sikap menghormati teman yang berbeda agama disebut … .",["toleransi","egois","sombong","iri"],"Toleransi berarti saling menghormati."],
+[13,"Hidup rukun membuat kita memiliki banyak … .",["teman","musuh","masalah","lawan"],"Rukun membuat pertemanan erat."],
+[13,"Berikut ini yang bukan sikap rukun adalah … .",["mengejek teman yang berbeda agama","bermain bersama","saling menolong","saling menyapa"],"Mengejek merusak kerukunan."],
+[14,"Aturan dibuat agar kehidupan menjadi … .",["tertib","kacau","ribut","berantakan"],"Aturan membuat hidup tertib."],
+[14,"Jika tidak ada aturan, kehidupan di rumah menjadi … .",["kacau","tertib","nyaman","rapi"],"Tanpa aturan semua berbuat sesukanya."],
+[15,"Ibu membuat aturan tidur pukul 9 malam. Sikap mematuhi aturan itu adalah … .",["tidur tepat waktu","bermain HP sampai larut","menonton TV diam-diam","pura-pura tidur"],"Mematuhi berarti melaksanakan aturan."],
+[15,"Contoh sikap mematuhi aturan di rumah adalah … .",["belajar pada waktu belajar","makan sambil berlari","pulang bermain terlambat","membiarkan mainan berserakan"],"Belajar tepat waktu adalah sikap patuh."],
+[16,"Rudi melanggar aturan bermain sehingga pulang terlambat. Akibatnya Rudi … .",["ditegur orang tua","mendapat hadiah","dipuji","diberi uang"],"Melanggar aturan berakibat ditegur."],
+[16,"Akibat melanggar aturan saat menyeberang jalan adalah … .",["membahayakan diri sendiri","menjadi lebih sehat","dipuji teman","cepat sampai dengan aman"],"Melanggar aturan dapat mencelakakan diri."],
+[17,"Sikap menghormati orang tua adalah … .",["mematuhi nasihatnya","membantahnya","berkata kasar","mengabaikannya"],"Anak yang hormat mematuhi nasihat orang tua."],
+[18,"Aturan yang dilakukan sebelum berangkat sekolah adalah … kepada orang tua.",["berpamitan","marah","berteriak","diam saja"],"Kita berpamitan dan mengucap salam."],
+[18,"Setelah bermain, aturan di rumah meminta kita untuk … mainan.",["merapikan","membiarkan","merusak","melempar"],"Mainan dirapikan kembali."],
+[18,"Setelah bangun tidur, aturan di rumah yang kita laksanakan adalah … .",["merapikan tempat tidur","tidur lagi","bermain HP","menonton TV"],"Tempat tidur dirapikan sendiri."],
+[19,"Aturan di rumah harus kita … .",["patuhi","langgar","abaikan","lupakan"],"Aturan dibuat untuk dipatuhi."],
+[19,"Ayah memintamu mematikan TV saat waktu belajar. Sikapmu adalah … .",["segera mematikan TV dan belajar","pura-pura tidak mendengar","marah","menambah suara TV"],"Kita melaksanakan aturan dengan senang hati."],
+[19,"Sikap yang tepat ketika diingatkan orang tua karena melanggar aturan adalah … .",["meminta maaf dan tidak mengulangi","membantah","menangis keras","marah"],"Kita mengakui kesalahan dan memperbaikinya."],
+[20,"Cara menjaga kebersihan gigi adalah … secara teratur.",["menggosok gigi","makan permen","minum es","mengunyah es batu"],"Gigi digosok minimal dua kali sehari."],
+[20,"Kuku yang panjang dan kotor sebaiknya … .",["dipotong","dibiarkan","digigit","diwarnai"],"Kuku dipotong agar kuman tidak bersarang."],
+[21,"Manfaat mematuhi aturan adalah hidup menjadi … .",["tertib dan aman","kacau","berbahaya","ribut"],"Aturan membuat tertib dan aman."],
+[21,"Anak yang selalu mematuhi aturan akan … orang tua.",["disayang","dimarahi","dihukum","dijauhi"],"Anak yang patuh disayang orang tua."],
+[22,"Aturan yang ditulis disebut aturan … .",["tertulis","tidak tertulis","kebiasaan","lisan"],"Aturan tertulis dibuat secara resmi dalam tulisan."],
+[22,"Rambu lalu lintas termasuk aturan … .",["tertulis","tidak tertulis","keluarga","bermain"],"Rambu lalu lintas adalah aturan resmi."],
+[23,"Jadwal piket yang ditempel di dinding kelas termasuk contoh aturan … .",["tertulis","tidak tertulis","lisan","kebiasaan"],"Jadwal piket ditulis dan ditempel."],
+[23,"Contoh aturan tertulis di jalan raya adalah … .",["rambu lalu lintas","mengucap salam","berpamitan","mencium tangan"],"Rambu lalu lintas adalah aturan tertulis."],
+[24,"Mengucapkan salam ketika masuk rumah termasuk contoh aturan … .",["tidak tertulis","tertulis","lalu lintas","sekolah"],"Mengucap salam adalah kebiasaan baik."],
+[25,"Sanksi untuk orang yang melanggar aturan tertulis bersifat … .",["tegas","main-main","rahasia","bercanda"],"Sanksinya jelas dan tegas."],
+[26,"Tata tertib sekolah mengatur siswa masuk pukul 07.00. Siswa yang terlambat akan mendapat … .",["sanksi sesuai tata tertib","hadiah","pujian","piala"],"Sanksi diberikan sesuai aturan tertulis."],
+[26,"Pengendara motor yang tidak memakai helm akan … oleh polisi.",["ditilang","dipuji","diberi hadiah","diantar pulang"],"Itu melanggar aturan lalu lintas."],
+[27,"Sanksi aturan tidak tertulis biasanya berupa … .",["teguran","denda","tilang","penjara"],"Aturan tidak tertulis sanksinya teguran."],
+[27,"Dina tidak mengucapkan terima kasih setelah ditolong. Dina sebaiknya diberi … .",["nasihat","denda","tilang","hukuman penjara"],"Cukup dinasihati dengan baik."],
+[28,"Sari bertubuh tinggi, sedangkan Wati bertubuh pendek. Perbedaan mereka adalah perbedaan ciri … .",["fisik","nonfisik","sifat","hobi"],"Tinggi badan adalah ciri fisik."],
+[28,"Udin berhidung mancung dan Edo berambut ikal. Hidung mancung dan rambut ikal termasuk ciri … .",["fisik","nonfisik","sifat","kegemaran"],"Keduanya ciri tubuh."],
+[29,"Lani anak yang ramah, sedangkan Tia anak yang pendiam. Perbedaan mereka termasuk ciri … .",["nonfisik","fisik","tubuh","wajah"],"Ramah dan pendiam adalah sifat."],
+[29,"Yusuf pandai menggambar dan Zaid pandai berhitung. Perbedaan kemampuan itu termasuk ciri … .",["nonfisik","fisik","rambut","kulit"],"Kemampuan termasuk ciri nonfisik."],
+[30,"Siti pandai bernyanyi, sedangkan kamu tidak. Sikapmu yang tepat adalah … .",["menghargai kemampuan Siti","iri kepada Siti","mengejek Siti","menjauhi Siti"],"Kita menghargai kelebihan teman."],
+[30,"Made berbeda agama dengan Ali, tetapi mereka tetap bermain bersama. Mereka menunjukkan sikap … perbedaan.",["menghargai","mengejek","menolak","membenci"],"Bermain bersama tanpa membeda-bedakan."],
+[31,"Agar dapat saling mengerti dengan teman dari daerah lain, kita menggunakan bahasa … .",["Indonesia","daerah","asing","isyarat"],"Bahasa Indonesia mempersatukan kita."],
+[31,"Bahasa Indonesia berfungsi sebagai bahasa … .",["persatuan","daerah","asing","rahasia"],"Bahasa Indonesia adalah bahasa persatuan."],
+[32,"Perhatikan gambar!\nKitab suci pada gambar adalah kitab suci umat … .",["Islam","Kristen","Hindu","Buddha"],"Al-Qur'an adalah kitab suci umat Islam.","📖<span class='lbl'>Al-Qur'an</span>"],
+[32,"Perhatikan gambar!\nKitab suci pada gambar adalah kitab suci umat … .",["Kristen","Islam","Hindu","Buddha"],"Alkitab adalah kitab suci umat Kristen dan Katolik.","📖<span class='lbl'>Alkitab</span>"],
+[32,"Perhatikan gambar!\nKitab suci pada gambar adalah kitab suci umat … .",["Buddha","Islam","Kristen","Hindu"],"Tripitaka adalah kitab suci umat Buddha.","📖<span class='lbl'>Tripitaka</span>"]
+];
+const BING=[1,1,0,0,0,0,1,2,3,3,4,4,4,4,5,5,5,6,7,7,7,8,9,9,10,12,12,12,10,26,11,11,26,13,13,13,17,19,19,18,18,18,16,16,17,21,20,20,20,22,22,22,23,23,24,24,25,25,14,14,15,15];
+const BINX=[
+[2,"Nama orang dan nama kota diawali dengan huruf … .",["kapital","kecil","miring","tebal"],"Contoh: Ahmad, Semarang."],
+[2,"Huruf pertama pada awal kalimat harus ditulis dengan huruf … .",["kapital","kecil","miring","angka"],"Awal kalimat memakai huruf kapital."],
+[3,"ani pergi ke bandung.\nPenulisan kalimat yang benar adalah … .",["Ani pergi ke Bandung.","ani pergi ke Bandung.","Ani pergi ke bandung.","Ani Pergi Ke Bandung."],"Huruf kapital pada awal kalimat (Ani) dan nama kota (Bandung)."],
+[6,"Kalimat yang penggunaan tanda bacanya tepat adalah … .",["Di mana rumahmu?","Di mana rumahmu.","Di mana rumahmu!","Di mana, rumahmu"],"Kalimat tanya diakhiri tanda tanya."],
+[6,"Kalimat yang penggunaan tanda bacanya tepat adalah … .",["Ibu membeli sayur, buah, dan ikan.","Ibu membeli sayur buah dan ikan?","Ibu, membeli sayur buah dan ikan!","Ibu membeli. sayur buah dan ikan"],"Rincian dipisah tanda koma, kalimat berita diakhiri titik."],
+[8,"Kalimat yang mempunyai unsur S-P-O adalah … .",["Ibu membeli sayur.","Adik menangis.","Ayah pergi.","Kucing tidur."],"Ibu (S) membeli (P) sayur (O)."],
+[8,"Kalimat yang mempunyai unsur S-P-O adalah … .",["Adik menendang bola.","Nenek duduk.","Bayi tertawa.","Kakak berlari."],"Adik (S) menendang (P) bola (O)."],
+[9,"Jarak yang baik antara mata dan buku saat membaca kira-kira … .",["30 cm","5 cm","2 cm","1 cm"],"Membaca terlalu dekat membuat mata cepat lelah."],
+[10,"Buah dan sayur baik untuk tubuh karena mengandung banyak … .",["vitamin","gula","minyak","garam"],"Vitamin menjaga tubuh tetap sehat."],
+[11,"Olahraga yang dilakukan dengan mengayuh pedal adalah … .",["bersepeda","berenang","senam","lompat tali"],"Bersepeda menguatkan otot kaki."],
+[16,"Saat bersepeda, kepala dilindungi dengan … .",["helm","topi kertas","payung","kacamata"],"Helm melindungi kepala jika terjatuh."],
+[17,"Dalam 4T, hal pertama yang dilakukan sebelum menyeberang adalah … sejenak.",["tunggu","lari","lompat","duduk"],"T yang pertama: Tunggu sejenak."],
+[19,"Lampu lalu lintas berwarna kuning memiliki arti … .",["hati-hati","berhenti","jalan","putar balik"],"Kuning berarti hati-hati dan bersiap."],
+[21,"Perhatikan gambar!\nTempat umum di atas namanya adalah … .",["masjid","pasar","sekolah","stasiun"],"Masjid adalah tempat ibadah umat Islam.","🕌"],
+[21,"Perhatikan gambar!\nTempat umum di atas namanya adalah … .",["sekolah","rumah sakit","pasar","bank"],"Sekolah adalah tempat belajar.","🏫"],
+[23,"Fakta adalah informasi yang … .",["benar-benar terjadi","belum tentu benar","hanya pendapat","hanya khayalan"],"Fakta dapat dibuktikan."],
+[24,"“Jeruk adalah buah yang paling enak.”\nKalimat tersebut termasuk … .",["opini","fakta","berita","data"],"Paling enak adalah pendapat seseorang."],
+[25,"Ibu memasak nasi.\nKalimat pasif dari kalimat tersebut adalah … .",["Nasi dimasak Ibu.","Ibu dimasak nasi.","Nasi memasak Ibu.","Ibu masak nasi."],"Kalimat pasif memakai awalan di-: dimasak."],
+[26,"Makanan yang dapat merusak gigi jika terlalu sering dimakan adalah … .",["permen","sayur","buah","ikan"],"Makanan manis membuat gigi berlubang."]
+];
+const FIKG=[0,1,2,3,4,5,5,6,28,29,7,8,9,10,27,11,12,12,13,14,15,16,17,18,19,20,21,36,22,23,24,25,26,34,35,30,31,32,33];
+const FIKX=[
+[0,"Seruan untuk memberitahukan masuknya waktu salat disebut … .",["azan","iqamah","takbir","salam"],"Azan adalah panggilan salat."],
+[0,"Azan adalah tanda bahwa waktu … telah tiba.",["salat","makan","tidur","bermain"],"Azan memberitahukan waktu salat."],
+[1,"Muazin adalah sebutan bagi orang yang mengumandangkan … .",["azan","khotbah","doa","salam"],"Muazin: orang yang azan."],
+[1,"Pak Ahmad mengumandangkan azan di masjid. Pak Ahmad disebut … .",["muazin","imam","makmum","khatib"],"Imam memimpin salat, khatib berkhotbah."],
+[2,"Bilal bin Rabah dikenal sebagai sahabat Nabi yang pertama kali mengumandangkan … .",["azan","khotbah","takbir","salam"],"Bilal adalah muazin Rasulullah."],
+[2,"Muazin pertama dalam Islam adalah … .",["Bilal bin Rabah","Zaid bin Haritsah","Usman bin Affan","Hamzah"],"Bilal bin Rabah memiliki suara yang merdu."],
+[3,"Azan berkumandang saat kita menonton TV. Sebaiknya kita … .",["mengecilkan suara TV dan menjawab azan","mengeraskan suara TV","terus menonton","terus bermain"],"Kita menghormati azan."],
+[3,"Ketika mendengar azan, kita dianjurkan untuk … azan.",["menjawab","mengabaikan","menertawakan","mengganggu"],"Menjawab azan hukumnya sunah."],
+[4,"Azan dikumandangkan dengan suara keras agar … .",["terdengar oleh banyak orang","orang takut","suasana ramai","bayi menangis"],"Supaya orang tahu waktu salat telah tiba."],
+[4,"Suara muazin ketika azan sebaiknya … .",["lantang dan merdu","lirih","berbisik","terburu-buru"],"Azan dikumandangkan lantang dan merdu."],
+[5,"Menjelang akhir azan, lafal Allahu Akbar diucapkan … kali.",["2","4","1","3"],"Di awal 4 kali, menjelang akhir 2 kali."],
+[6,"La haula wa la quwwata illa billah adalah jawaban untuk lafal azan … .",["Hayya ‘alas-salah","Allahu Akbar","La ilaha illallah","Asyhadu alla ilaha illallah"],"Juga untuk Hayya ‘alal-falah."],
+[6,"Hayya ‘alas-salah artinya … .",["marilah mendirikan salat","Allah Mahabesar","tiada Tuhan selain Allah","marilah menuju kemenangan"],"Hayya ‘alal-falah: marilah menuju kemenangan."],
+[7,"Seruan yang menandakan salat berjamaah akan segera dimulai disebut … .",["iqamah","azan","salam","takbir"],"Iqamah dikumandangkan sesaat sebelum salat."],
+[7,"Ketika iqamah dikumandangkan, kita segera … .",["berdiri untuk salat","pulang","makan","tidur"],"Iqamah tanda salat segera didirikan."],
+[8,"Dibandingkan azan, iqamah dibaca lebih … .",["cepat","lambat","panjang","lama"],"Iqamah dibaca lebih cepat."],
+[8,"Iqamah dikumandangkan dengan suara yang lebih … daripada azan.",["pelan","keras","tinggi","nyaring"],"Suara iqamah lebih rendah."],
+[9,"Azan Magrib dikumandangkan ketika … .",["matahari terbenam","matahari terbit","tengah hari","tengah malam"],"Magrib tiba saat matahari terbenam."],
+[9,"Azan dikumandangkan … salat.",["sebelum","sesudah","di tengah","tanpa"],"Azan dikumandangkan saat masuk waktu, sebelum salat."],
+[10,"Orang yang mengumandangkan azan akan mendapat … dari Allah.",["pahala","dosa","azab","murka"],"Azan adalah amal yang berpahala."],
+[10,"Mengumandangkan azan termasuk perbuatan … .",["mulia","tercela","sia-sia","terlarang"],"Muazin memiliki keutamaan."],
+[11,"Takbiratulihram dilakukan pada … salat.",["awal","akhir","tengah","selesai"],"Takbiratulihram adalah pembuka salat."],
+[11,"Ketika takbiratulihram kita mengucapkan … .",["Allahu Akbar","Subhanallah","Alhamdulillah","Assalamu‘alaikum"],"Takbir: Allahu Akbar."],
+[12,"Gerakan meletakkan dahi di tempat salat disebut … .",["sujud","rukuk","iktidal","takbir"],"Sujud: dahi menempel di tempat salat."],
+[13,"Subhana rabbiyal a‘la wa bihamdih dibaca ketika … .",["sujud","rukuk","iktidal","berdiri"],"Itu adalah bacaan sujud."],
+[13,"Bacaan sujud dibaca sebanyak … kali.",["3","1","5","7"],"Tasbih sujud dibaca tiga kali."],
+[14,"Anggota sujud berjumlah … .",["7","5","3","9"],"Dahi, dua telapak tangan, dua lutut, dan ujung jari kedua kaki."],
+[14,"Bagian wajah yang harus menyentuh tempat salat ketika sujud adalah … .",["dahi","dagu","pipi","telinga"],"Dahi (bersama hidung) menempel di tempat sujud."],
+[15,"Doa iftitah dibaca setelah … .",["takbiratulihram","rukuk","sujud","salam"],"Iftitah dibaca sesudah takbiratulihram, sebelum Al-Fatihah."],
+[15,"Allahu akbar kabira …\nLanjutan doa iftitah tersebut adalah … .",["wal hamdu lillahi kasira","wa subhanallahi bukratan","inni wajjahtu wajhiya","la syarika lahu"],"Allahu akbar kabira wal hamdu lillahi kasira."],
+[16,"Bacaan tahiyat dibaca ketika … .",["duduk tahiyat","berdiri","rukuk","sujud"],"Tahiyat dibaca saat duduk tahiyat awal dan akhir."],
+[16,"At-tahiyyatul …\nLanjutan bacaan tahiyat tersebut adalah … .",["mubarakatus salawatut tayyibatu lillah","Allahu Akbar kabira","Subhana rabbiyal a‘la","Sami‘allahu liman hamidah"],"At-tahiyyatul mubarakatus salawatut tayyibatu lillah."],
+[17,"Salat lima waktu hukumnya … bagi setiap muslim.",["wajib","sunah","mubah","makruh"],"Salat fardu wajib dikerjakan."],
+[17,"Orang yang meninggalkan salat fardu akan mendapat … .",["dosa","pahala","hadiah","pujian"],"Meninggalkan kewajiban berdosa."],
+[18,"Doa adalah arti kata … menurut bahasa.",["salat","zakat","puasa","haji"],"Salat menurut bahasa berarti doa."],
+[18,"Menurut bahasa, salat berarti … .",["doa","menahan","suci","berkunjung"],"Salat = doa."],
+[19,"Anak laki-laki yang sudah berusia 15 tahun disebut sudah … .",["balig","balita","lansia","bayi"],"Balig berarti sudah dewasa menurut agama."],
+[19,"Orang yang sudah balig … mengerjakan salat fardu.",["wajib","dilarang","tidak perlu","boleh tidak"],"Salat wajib bagi muslim yang balig dan berakal."],
+[20,"Aurat laki-laki ketika salat adalah antara pusar sampai … .",["lutut","mata kaki","dada","leher"],"Aurat laki-laki: pusar sampai lutut."],
+[20,"Bagian tubuh perempuan yang boleh terlihat ketika salat adalah wajah dan … .",["telapak tangan","rambut","lengan","betis"],"Selain wajah dan telapak tangan harus tertutup."],
+[21,"Tertawa terbahak-bahak ketika salat dapat … salat.",["membatalkan","menyempurnakan","memulai","mengesahkan"],"Tertawa membatalkan salat."],
+[21,"Buang angin ketika salat menyebabkan salat menjadi … .",["batal","sah","sempurna","khusyuk"],"Berhadas membatalkan salat."],
+[22,"Lima waktu salat fardu adalah Subuh, Zuhur, Asar, Magrib, dan … .",["Isya","Duha","Tahajud","Witir"],"Duha, Tahajud, dan Witir adalah salat sunah."],
+[22,"Salat fardu dikerjakan sebanyak … kali dalam sehari semalam.",["5","3","2","7"],"Lima waktu sehari semalam."],
+[23,"Salat fardu yang berjumlah 4 rakaat adalah Zuhur, Asar, dan … .",["Isya","Subuh","Magrib","Duha"],"Zuhur, Asar, dan Isya masing-masing 4 rakaat."],
+[23,"Jika dijumlahkan, rakaat salat lima waktu dalam sehari semalam adalah … .",["17","5","10","27"],"2 + 4 + 4 + 3 + 4 = 17."],
+[24,"Salat fardu yang dikerjakan pada pagi hari sebelum matahari terbit adalah salat … .",["Subuh","Zuhur","Asar","Isya"],"Subuh adalah salat pertama di pagi hari."],
+[24,"Setelah salat Zuhur, salat fardu berikutnya adalah salat … .",["Asar","Subuh","Isya","Magrib"],"Subuh, Zuhur, Asar, Magrib, Isya."],
+[25,"Salat fardu yang dikerjakan ketika matahari terbenam adalah salat … .",["Magrib","Subuh","Zuhur","Asar"],"Magrib dikerjakan saat matahari terbenam."],
+[25,"Salat fardu yang berjumlah 3 rakaat adalah salat … .",["Magrib","Isya","Subuh","Zuhur"],"Hanya Magrib yang 3 rakaat."],
+[26,"Salat Subuh berjumlah … rakaat.",["2","3","4","1"],"Subuh 2 rakaat."],
+[26,"Salat Asar berjumlah … rakaat.",["4","2","3","5"],"Asar 4 rakaat."],
+[27,"Urutan yang benar sebelum salat berjamaah adalah … .",["azan lalu iqamah","iqamah lalu azan","salam lalu azan","doa lalu salam"],"Azan dahulu, kemudian iqamah."],
+[27,"Setelah azan dan sebelum salat berjamaah dimulai, dikumandangkan … .",["iqamah","takbir keliling","selawat nabi","salam"],"Iqamah dikumandangkan tepat sebelum salat."],
+[28,"Azan dimulai dengan lafal … .",["Allahu Akbar","Hayya ‘alal-falah","La ilaha illallah","Asyhadu anna Muhammadar rasulullah"],"Azan diawali takbir."],
+[28,"Lafal azan yang terakhir diucapkan adalah … .",["La ilaha illallah","Allahu Akbar","Hayya ‘alas-salah","Hayya ‘alal-falah"],"Azan ditutup dengan La ilaha illallah."],
+[29,"Ketika muazin mengucapkan Allahu Akbar, kita menjawab dengan lafal yang … .",["sama","berbeda","lebih panjang","lebih pendek"],"Kita menjawab Allahu Akbar juga."],
+[29,"Arti lafal Allahu Akbar adalah … .",["Allah Mahabesar","Segala puji bagi Allah","Mahasuci Allah","Tiada Tuhan selain Allah"],"Allahu Akbar: Allah Mahabesar."],
+[30,"Duduk pada tahiyat akhir disebut duduk … .",["tawaruk","iftirasy","bersila","jongkok"],"Tawaruk dilakukan pada tahiyat akhir."],
+[30,"Duduk tawaruk dilakukan pada rakaat … salat.",["terakhir","pertama","awal","mana saja"],"Tahiyat akhir ada di rakaat terakhir."],
+[31,"Salat dimulai dengan membaca … .",["takbir","salam","tahiyat","doa qunut"],"Salat dimulai dengan takbir dan diakhiri dengan salam."],
+[31,"Lafal takbir yang diucapkan pertama kali dalam salat adalah … .",["Allahu Akbar","Subhanallah","Astagfirullah","Bismillah"],"Takbiratulihram: Allahu Akbar."],
+[32,"Salat diakhiri dengan mengucapkan … .",["salam","takbir","tasbih","tahmid"],"Salam adalah penutup salat."],
+[32,"Bacaan salam dalam salat adalah … .",["Assalamu‘alaikum warahmatullah","Allahu Akbar","Sami‘allahu liman hamidah","Rabbana lakal hamdu"],"Diucapkan sambil menoleh ke kanan dan ke kiri."],
+[33,"Ketika salam, pertama-tama kita menoleh ke arah … .",["kanan","kiri","atas","belakang"],"Ke kanan dahulu, lalu ke kiri."],
+[33,"Salam adalah gerakan … dalam salat.",["terakhir","pertama","kedua","ketiga"],"Salat ditutup dengan salam."],
+[34,"Salat Subuh 2 rakaat dan salat Zuhur … rakaat.",["4","2","3","5"],"Zuhur 4 rakaat."],
+[34,"Jumlah rakaat salat Zuhur lebih banyak … rakaat daripada salat Subuh.",["2","1","3","4"],"4 − 2 = 2."],
+[35,"Salat Subuh dikerjakan pada waktu … hari.",["pagi","siang","sore","malam"],"Subuh dikerjakan saat fajar di pagi hari."],
+[35,"Waktu salat Subuh berakhir ketika … .",["matahari terbit","matahari terbenam","tengah hari","tengah malam"],"Subuh: sejak terbit fajar sampai matahari terbit."],
+[36,"Makan dan minum ketika salat menyebabkan salat … .",["batal","sah","sempurna","khusyuk"],"Makan dan minum membatalkan salat."],
+[36,"Berbicara dan tertawa ketika salat termasuk hal yang … salat.",["membatalkan","menyempurnakan","mewajibkan","memulai"],"Keduanya membatalkan salat."]
+];
+const QHG=[0,1,2,3,4,4,5,6,7,8,9,10,11,12,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37];
+const QHX=[
+[0,"Huruf hijaiah adalah huruf yang dipakai untuk menulis … .",["Al-Qur'an","koran","buku cerita","majalah"],"Al-Qur'an ditulis dengan huruf hijaiah."],
+[0,"Huruf Arab disebut juga huruf … .",["hijaiah","latin","kapital","vokal"],"Huruf hijaiah = huruf Arab."],
+[1,"Menulis huruf hijaiah dimulai dari sebelah … .",["kanan","kiri","atas","tengah"],"Dari kanan ke kiri."],
+[1,"Berbeda dengan huruf latin, huruf hijaiah ditulis dari kanan ke … .",["kiri","atas","bawah","tengah"],"Arah tulisan Arab dari kanan ke kiri."],
+[2,"Huruf hijaiah dimulai dari alif dan diakhiri huruf … .",["ya","ba","nun","wau"],"Huruf terakhir adalah ya."],
+[2,"Huruf hijaiah dari alif sampai ya berjumlah … huruf.",["28","26","20","18"],"28 huruf (ada buku yang menghitung 29 atau 30; ikuti penjelasan guru)."],
+[3,"Alif adalah huruf hijaiah yang … .",["pertama","terakhir","kedua","ketiga"],"Alif adalah huruf pertama."],
+[3,"Huruf hijaiah sesudah alif adalah … .",["ب","ت","ج","د"],"Urutannya: alif, ba, ta, sa, jim."],
+[4,"Huruf ت dibaca … .",["ta","ba","sa","ya"],"ت = ta (dua titik di atas)."],
+[5,"Huruf hijaiah bersambung adalah huruf yang ditulis … dengan huruf lain.",["bergandengan","berjauhan","terpisah","terbalik"],"Bersambung berarti digandeng."],
+[5,"Ketika disambung, bentuk huruf hijaiah dapat … .",["berubah","hilang semua","menjadi huruf latin","menjadi angka"],"Bentuk di awal, tengah, dan akhir berbeda."],
+[6,"Huruf yang tidak dapat disambung dengan huruf sesudahnya adalah … .",["ا","ب","ت","س"],"Alif hanya dapat disambung dari huruf sebelumnya."],
+[6,"Huruf yang dapat disambung dari kanan dan kiri adalah … .",["س","د","ر","و"],"Dal, ra, dan wau tidak dapat disambung dengan huruf sesudahnya."],
+[7,"Tulisan بَا terdiri atas huruf … .",["ba dan alif","ta dan alif","ba dan ya","nun dan alif"],"Ba disambung dengan alif."],
+[7,"Tulisan بَا dibaca … .",["baa","taa","naa","yaa"],"Ba bertemu alif dibaca panjang: baa."],
+[8,"Tulisan سَجَدَ dibaca … .",["sajada","jasada","sadaja","kataba"],"Sin, jim, dal: sajada."],
+[8,"Kata sajada ditulis dengan huruf sin, jim, dan … .",["dal","ba","ra","mim"],"Sa-ja-da: sin, jim, dal."],
+[9,"Pada tulisan يبت, huruf yang berada di tengah adalah … .",["ba","ya","ta","nun"],"Ya di awal, ba di tengah, ta di akhir."],
+[9,"Pada tulisan يبت, huruf yang berada di awal (paling kanan) adalah … .",["ya","ba","ta","sa"],"Tulisan Arab dimulai dari kanan, yaitu ya."],
+[10,"Bacaan dengung dalam ilmu tajwid disebut … .",["gunnah","mad","qalqalah","waqaf"],"Gunnah = dengung."],
+[10,"Suara gunnah keluar dari rongga … .",["hidung","perut","telinga","mata"],"Dengung keluar dari pangkal hidung."],
+[11,"Dengung adalah arti dari kata … .",["gunnah","mad","tasydid","sukun"],"Gunnah berarti dengung."],
+[11,"Secara bahasa, gunnah berarti … .",["dengung","pantulan","panjang","berhenti"],"Gunnah = dengung."],
+[12,"Bacaan gunnah dibaca dengan … .",["berdengung","terputus-putus","sangat cepat","berbisik"],"Dibaca dengung dan ditahan."],
+[13,"Contoh bacaan gunnah adalah … .",["ثُمَّ","قُلْ","هُوَ","كَانَ"],"ثُمَّ ada mim bertasydid."],
+[13,"Kata إِنَّ dibaca dengung karena ada huruf nun yang ber… .",["tasydid","sukun","fathah","kasrah"],"Nun bertasydid dibaca gunnah."],
+[14,"Gajah adalah arti dari nama surah … .",["Al-Fil","Al-‘Asr","At-Takasur","Al-Humazah"],"Al-Fil = gajah."],
+[14,"Surah Al-Fil artinya … .",["gajah","sapi","lebah","semut"],"Al-Fil berarti gajah."],
+[15,"Surah yang terdiri atas 5 ayat adalah surah … .",["Al-Fil","Al-‘Asr","At-Takasur","Al-Humazah"],"Al-Fil 5 ayat."],
+[15,"Jumlah ayat Surah Al-Fil adalah … .",["5","4","6","7"],"Al-Fil terdiri atas 5 ayat."],
+[16,"Surah Makkiyah adalah surah yang diturunkan di kota … .",["Makkah","Madinah","Taif","Yaman"],"Makkiyah: turun di Makkah."],
+[16,"Surah Al-Fil termasuk golongan surah … .",["Makkiyah","Madaniyah","Arabiyah"],"Al-Fil diturunkan di Makkah."],
+[17,"Pasukan bergajah ingin menghancurkan … .",["Ka‘bah","Masjid Nabawi","pasar","istana"],"Mereka datang untuk merobohkan Ka‘bah."],
+[17,"Pasukan Raja Abrahah disebut pasukan ber… .",["gajah","kuda","unta","singa"],"Mereka menunggang gajah."],
+[18,"Abrahah adalah raja yang memimpin pasukan … .",["bergajah","berkuda","berunta","berjalan kaki"],"Abrahah memimpin pasukan bergajah."],
+[18,"Pemimpin pasukan yang ingin menghancurkan Ka‘bah adalah Raja … .",["Abrahah","Najasyi","Firaun","Namrud"],"Raja Abrahah dari Yaman."],
+[19,"Pasukan bergajah dilempari kerikil oleh burung … .",["ababil","elang","merpati","hud-hud"],"Burung ababil dikirim Allah."],
+[19,"Hewan yang dikirim Allah untuk menghancurkan pasukan bergajah adalah … .",["burung","lebah","semut","belalang"],"Burung ababil yang berbondong-bondong."],
+[20,"Batu yang dilemparkan burung ababil disebut batu … .",["sijjil","permata","kapur","marmer"],"Sijjil: batu dari tanah liat yang dibakar."],
+[20,"Benda yang dibawa burung ababil untuk melempari pasukan bergajah adalah … .",["batu","api","air","pasir"],"Batu kecil dari tanah yang terbakar."],
+[21,"Tarmihim bihijaratim min sijjil adalah Surah Al-Fil ayat ke-… .",["4","1","3","5"],"Itu adalah ayat keempat."],
+[21,"Arti ayat keempat Surah Al-Fil adalah … .",["yang melempari mereka dengan batu dari tanah liat yang dibakar","dan Dia mengirimkan kepada mereka burung yang berbondong-bondong","sehingga mereka dijadikan-Nya seperti daun yang dimakan ulat","tidakkah engkau memperhatikan pasukan bergajah"],"Ayat 4 menceritakan lemparan batu sijjil."],
+[22,"Pengumpat adalah arti dari nama surah … .",["Al-Humazah","Al-Fil","Al-‘Asr","At-Takasur"],"Al-Humazah = pengumpat."],
+[22,"Surah Al-Humazah artinya … .",["pengumpat","penolong","pemaaf","pemurah"],"Humazah: orang yang suka mengumpat."],
+[23,"Surah yang terdiri atas 9 ayat adalah surah … .",["Al-Humazah","Al-Fil","Al-‘Asr","At-Takasur"],"Al-Humazah 9 ayat."],
+[23,"Jumlah ayat Surah Al-Humazah adalah … .",["9","7","8","10"],"Al-Humazah terdiri atas 9 ayat."],
+[24,"Surah ke-104 dalam Al-Qur'an adalah surah … .",["Al-Humazah","Al-Fil","Al-‘Asr","At-Takasur"],"Al-Humazah surah ke-104."],
+[24,"Dalam Al-Qur'an, Surah Al-Humazah terletak sesudah Surah … .",["Al-‘Asr","Al-Fil","An-Nas","Al-Fatihah"],"Al-‘Asr ke-103, Al-Humazah ke-104, Al-Fil ke-105."],
+[25,"Surah Al-Humazah termasuk golongan surah … .",["Makkiyah","Madaniyah","Arabiyah"],"Diturunkan di Makkah."],
+[25,"Tempat diturunkannya Surah Al-Humazah adalah … .",["Makkah","Madinah","Syam","Taif"],"Al-Humazah turun di Makkah."],
+[26,"Hutamah adalah nama … .",["neraka","surga","malaikat","kitab"],"Hutamah: neraka yang apinya menyala-nyala."],
+[26,"Orang yang suka mengumpat dan mencela akan dimasukkan ke dalam … .",["neraka Hutamah","surga Firdaus","surga ‘Adn","taman bunga"],"Disebut dalam Surah Al-Humazah."],
+[27,"Masa atau waktu adalah arti dari nama surah … .",["Al-‘Asr","Al-Fil","Al-Humazah","At-Takasur"],"Al-‘Asr = masa."],
+[27,"Surah Al-‘Asr artinya … .",["masa","gajah","manusia","fajar"],"Al-‘Asr berarti masa atau waktu."],
+[28,"Surah yang terdiri atas 3 ayat adalah surah … .",["Al-‘Asr","Al-Fil","Al-Humazah","At-Takasur"],"Al-‘Asr 3 ayat."],
+[28,"Jumlah ayat Surah Al-‘Asr adalah … .",["3","4","5","6"],"Al-‘Asr terdiri atas 3 ayat."],
+[29,"Orang yang suka membuang-buang waktu disebut orang yang … .",["merugi","beruntung","rajin","saleh"],"Sungguh, manusia berada dalam kerugian."],
+[29,"Menurut Surah Al-‘Asr, manusia berada dalam … kecuali yang beriman dan beramal saleh.",["kerugian","keuntungan","kesenangan","kekayaan"],"Innal-insana lafi khusr."],
+[30,"Agar tidak merugi, kita harus beriman dan ber… .",["amal saleh","malas-malasan","foya-foya","bohong"],"Beriman dan beramal saleh."],
+[30,"Berikut ini yang termasuk orang yang tidak merugi adalah orang yang … .",["beriman dan beramal saleh","menyia-nyiakan waktu","malas beribadah","suka menunda salat"],"Sesuai Surah Al-‘Asr ayat 3."],
+[31,"Bermegah-megahan adalah arti dari nama surah … .",["At-Takasur","Al-Fil","Al-‘Asr","Al-Humazah"],"At-Takasur = bermegah-megahan."],
+[31,"Surah At-Takasur artinya … .",["bermegah-megahan","berkasih sayang","bersabar","bersyukur"],"Takasur: berbangga dengan banyaknya harta."],
+[32,"Surah yang terdiri atas 8 ayat adalah surah … .",["At-Takasur","Al-Fil","Al-‘Asr","Al-Humazah"],"At-Takasur 8 ayat."],
+[32,"Jumlah ayat Surah At-Takasur adalah … .",["8","6","7","9"],"At-Takasur terdiri atas 8 ayat."],
+[33,"Alhakumut-takasur …\nLanjutan ayat tersebut adalah … .",["hatta zurtumul-maqabir","kalla saufa ta‘lamun","wal-‘asr","tarmihim bihijarah"],"Ayat 2: Hatta zurtumul-maqabir."],
+[33,"Hatta zurtumul-maqabir adalah Surah At-Takasur ayat ke-… .",["2","1","3","8"],"Ayat 1: Alhakumut-takasur. Ayat 2: Hatta zurtumul-maqabir."],
+[34,"Sikap yang sesuai dengan kandungan Surah At-Takasur adalah … .",["hidup sederhana dan tidak pamer","memamerkan mainan baru","berlomba mengumpulkan harta","lalai beribadah"],"Kita tidak boleh bermegah-megahan."],
+[34,"Surah At-Takasur mengingatkan bahwa bermegah-megahan membuat manusia … kepada Allah.",["lalai","dekat","taat","bersyukur"],"Bermegah-megahan telah melalaikan kamu."],
+[35,"Khairukum man ta‘allamal qur'ana wa … .",["‘allamahu","minal iman","bin niyyat","faridatun"],"Khairukum man ta‘allamal qur'ana wa ‘allamahu."],
+[35,"Hadis “Khairukum man ta‘allamal qur'ana wa ‘allamahu” berisi keutamaan mempelajari … .",["Al-Qur'an","matematika","olahraga","menggambar"],"Hadis tentang belajar dan mengajarkan Al-Qur'an."],
+[36,"Menurut hadis, orang yang terbaik adalah yang belajar Al-Qur'an dan … .",["mengajarkannya","menyimpannya","menghiasnya","menjualnya"],"Belajar lalu mengajarkannya."],
+[36,"Arti “khairukum” dalam hadis tentang mempelajari Al-Qur'an adalah … .",["sebaik-baik kalian","seburuk-buruk kalian","sebagian kalian","semua kalian"],"Khairukum: sebaik-baik kalian."],
+[37,"Perilaku yang sesuai dengan hadis keutamaan mempelajari Al-Qur'an adalah … .",["rajin mengaji setiap hari","malas mengaji","bermain saat mengaji","menertawakan teman yang mengaji"],"Rajin mengaji berarti mempelajari Al-Qur'an."],
+[37,"Kakak yang mengajari adiknya membaca Iqra berarti mengamalkan hadis tentang … Al-Qur'an.",["mengajarkan","menyimpan","membeli","menghias"],"Mengajari orang lain membaca Al-Qur'an."]
+];
+const AAG=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,36];
+const AAX=[
+[0,"Kalimat yang baik disebut kalimat … .",["tayyibah","tercela","kasar","bohong"],"Tayyibah berarti baik."],
+[0,"Ta‘awuz termasuk kalimat … .",["tayyibah","tercela","kasar","sia-sia"],"Ta‘awuz adalah salah satu kalimat tayyibah."],
+[1,"A‘uzu billahi minasy-syaitanir-rajim adalah bunyi kalimat … .",["ta‘awuz","basmalah","hamdalah","istigfar"],"Itulah lafal ta‘awuz."],
+[1,"A‘uzu billahi minasy-syaitanir- … .",["rajim","rahim","rahman","‘alamin"],"… minasy-syaitanir-rajim."],
+[2,"“Aku berlindung kepada Allah dari setan yang terkutuk” adalah arti kalimat … .",["ta‘awuz","basmalah","hamdalah","tasbih"],"Itu arti ta‘awuz."],
+[2,"Dalam kalimat ta‘awuz, kita berlindung kepada Allah dari godaan … .",["setan","teman","hewan","hujan"],"Dari setan yang terkutuk."],
+[3,"Ketika merasa takut atau marah, kita dianjurkan membaca … .",["ta‘awuz","hamdalah","salam","takbir"],"Ta‘awuz dibaca saat marah, takut, dan sebelum membaca Al-Qur'an."],
+[3,"Sebelum membaca Al-Qur'an kita membaca … .",["ta‘awuz","hamdalah","istirja","tahlil"],"Diawali ta‘awuz lalu basmalah."],
+[4,"Kita membaca ta‘awuz agar dilindungi Allah dari … .",["godaan setan","teman","hujan","rasa lapar"],"Ta‘awuz adalah permohonan perlindungan."],
+[4,"Dengan membaca ta‘awuz, hati menjadi … .",["tenang","gelisah","takut","marah"],"Hati tenang karena dilindungi Allah."],
+[5,"Nama-nama Allah yang baik disebut … .",["asmaulhusna","rukun iman","rukun Islam","kalimat tayyibah"],"Asmaulhusna: nama-nama Allah yang baik."],
+[5,"Asmaulhusna adalah nama-nama yang baik milik … .",["Allah","nabi","malaikat","manusia"],"Hanya Allah yang memiliki asmaulhusna."],
+[6,"Asmaulhusna berjumlah … .",["99","9","19","100"],"Ada 99 nama."],
+[6,"Nama-nama Allah yang baik ada sebanyak … .",["99","25","66","114"],"Asmaulhusna ada 99."],
+[7,"Allah Maha Memelihara. Asmaulhusna yang sesuai adalah … .",["Al-Hafiz","Al-Waliy","Al-‘Alim","As-Sami‘"],"Al-Hafiz: Maha Memelihara."],
+[7,"Allah menjaga seluruh makhluk-Nya karena Allah bersifat … .",["Al-Hafiz","Al-Basir","Al-Kabir","Al-‘Azim"],"Al-Hafiz: Maha Menjaga."],
+[8,"Allah Maha Melindungi. Asmaulhusna yang sesuai adalah … .",["Al-Waliy","Al-Hafiz","Al-Khaliq","Ar-Razzaq"],"Al-Waliy: Maha Melindungi."],
+[8,"Allah melindungi hamba-Nya yang beriman karena Allah bersifat … .",["Al-Waliy","Al-Basir","As-Sami‘","Al-Kabir"],"Al-Waliy: Maha Melindungi."],
+[9,"Menyiram tanaman dan memberi makan hewan peliharaan adalah meneladani sifat Allah Maha … .",["Memelihara","Melihat","Mendengar","Besar"],"Meneladani Al-Hafiz."],
+[9,"Menjaga dan merawat buku pelajaran adalah sikap meneladani … .",["Al-Hafiz","Al-Kabir","As-Sami‘","Al-Basir"],"Al-Hafiz: Maha Memelihara."],
+[10,"Menolong adik yang diganggu adalah sikap meneladani … .",["Al-Waliy","Al-Kabir","As-Sami‘","Al-Basir"],"Al-Waliy: Maha Melindungi."],
+[10,"Melindungi teman yang lemah berarti meneladani sifat Allah Maha … .",["Melindungi","Melihat","Mendengar","Mengetahui"],"Meneladani Al-Waliy."],
+[11,"Bersyukur artinya … atas nikmat Allah.",["berterima kasih","mengeluh","marah","bersedih"],"Syukur = berterima kasih."],
+[11,"Mengucapkan terima kasih setelah diberi hadiah adalah sikap … .",["terpuji","tercela","sombong","egois"],"Berterima kasih adalah akhlak terpuji."],
+[12,"Ketika mendapat nikmat, kita mengucapkan … .",["Alhamdulillah","Astagfirullah","Innalillahi","A‘uzubillah"],"Alhamdulillah diucapkan saat mendapat nikmat."],
+[12,"Alhamdulillah artinya … .",["segala puji bagi Allah","Mahasuci Allah","Allah Mahabesar","aku memohon ampun kepada Allah"],"Alhamdulillah: segala puji bagi Allah."],
+[13,"Rani meminjami kamu penghapus. Kamu sebaiknya mengucapkan … .",["terima kasih","maaf","permisi","selamat"],"Ucapkan terima kasih atas kebaikannya."],
+[13,"Membalas kebaikan teman adalah cara … kepada teman.",["berterima kasih","marah","mengejek","menjauh"],"Kebaikan dibalas dengan kebaikan."],
+[14,"Orang yang bersyukur akan … nikmatnya oleh Allah.",["ditambah","dikurangi","dicabut","dihilangkan"],"Allah menambah nikmat orang yang bersyukur."],
+[14,"Orang yang tidak mau bersyukur akan mendapat … dari Allah.",["azab","hadiah","pahala","pujian"],"Jika kufur nikmat, azab Allah sangat pedih."],
+[15,"Mata, telinga, dan tangan termasuk nikmat … .",["jasmani","rohani","rezeki","harta"],"Anggota badan adalah nikmat jasmani."],
+[15,"Berikut ini yang termasuk nikmat jasmani adalah … .",["kaki yang kuat","iman","ilmu","akal"],"Kaki adalah bagian badan."],
+[16,"Akal dan iman termasuk nikmat … .",["rohani","jasmani","harta","makanan"],"Akal dan iman tidak terlihat: nikmat rohani."],
+[16,"Menggunakan akal untuk belajar dengan rajin adalah cara mensyukuri nikmat … .",["rohani","harta","makanan","pakaian"],"Akal termasuk nikmat rohani."],
+[17,"Makanan dan pakaian termasuk nikmat … .",["rezeki","rohani","iman","akal"],"Makanan dan pakaian adalah rezeki dari Allah."],
+[17,"Uang saku pemberian ayah termasuk nikmat … .",["rezeki","rohani","iman","akal"],"Uang termasuk rezeki."],
+[18,"Makan makanan bergizi dan berolahraga adalah cara mensyukuri nikmat … .",["jasmani","rohani","iman","ilmu"],"Menjaga kesehatan badan."],
+[18,"Menggunakan tangan untuk menolong orang adalah cara mensyukuri nikmat … .",["jasmani","rezeki","harta","makanan"],"Anggota badan dipakai untuk kebaikan."],
+[19,"Tidak sombong disebut juga … .",["rendah hati","tinggi hati","keras hati","besar kepala"],"Rendah hati: tidak sombong."],
+[19,"Lawan dari sikap sombong adalah … .",["rendah hati","egois","kikir","bohong"],"Sombong lawannya rendah hati."],
+[20,"Tawaduk artinya … .",["rendah hati","sombong","pemarah","pelit"],"Tawaduk = rendah hati."],
+[20,"Istilah dalam Islam untuk sikap rendah hati adalah … .",["tawaduk","takabur","tamak","bakhil"],"Takabur: sombong. Tamak: rakus. Bakhil: kikir."],
+[21,"Ali juara kelas, tetapi tetap mau belajar bersama teman. Ali bersikap … .",["rendah hati","sombong","egois","kikir"],"Ali tidak menyombongkan diri."],
+[21,"Berikut ini contoh sikap rendah hati adalah … .",["mau menerima nasihat","merasa paling hebat","suka pamer","meremehkan teman"],"Orang rendah hati mau dinasihati."],
+[22,"Ketika bersin, mulut sebaiknya … .",["ditutup","dibuka lebar","diarahkan ke teman","dibiarkan"],"Mulut ditutup dengan tangan atau siku."],
+[23,"Ketika menguap, kita menutup … dengan tangan.",["mulut","mata","telinga","hidung"],"Mulut ditutup saat menguap."],
+[23,"Menguap sebaiknya … semampunya.",["ditahan","dikeraskan","dibiarkan","dipamerkan"],"Menguap ditahan dan mulut ditutup."],
+[24,"Menutup mulut ketika bersin dan menguap menunjukkan sikap … .",["sopan","sombong","egois","kasar"],"Itu adalah sopan santun."],
+[24,"Adab bersin dan menguap mengajarkan kita untuk … orang lain.",["menghargai","mengganggu","mengejek","menjauhi"],"Supaya orang lain tidak terganggu."],
+[25,"Perilaku buruk yang harus dijauhi disebut akhlak … .",["tercela","terpuji","mulia","baik"],"Akhlak tercela = akhlak mazmumah."],
+[25,"Egois, berkata kasar, dan berbohong termasuk akhlak … .",["tercela","terpuji","mulia","baik"],"Ketiganya harus dijauhi."],
+[26,"Sikap mementingkan diri sendiri disebut … .",["egois","jujur","sabar","dermawan"],"Egois: mementingkan diri sendiri."],
+[26,"Orang egois hanya memikirkan … .",["dirinya sendiri","orang lain","teman","keluarga"],"Ia tidak peduli kepada orang lain."],
+[27,"Tidak mau berbagi mainan dengan adik adalah contoh sikap … .",["egois","dermawan","jujur","sabar"],"Tidak mau berbagi itu egois."],
+[27,"Berikut ini contoh sikap egois adalah … .",["mau menang sendiri","suka berbagi","mau bergantian","suka menolong"],"Mau menang sendiri adalah egois."],
+[28,"Anak yang egois akan … teman.",["dijauhi","disayang","dipuji","disukai"],"Egois membuat teman menjauh."],
+[28,"Sikap egois membuat kita tidak punya … .",["teman","musuh","masalah","kesalahan"],"Orang egois sulit mendapat teman."],
+[29,"Ucapan yang tidak sopan dan menyakiti hati disebut berkata … .",["kasar","jujur","lembut","benar"],"Itu berkata kasar."],
+[29,"Berkata kasar termasuk akhlak … .",["tercela","terpuji","mulia","baik"],"Berkata kasar dibenci Allah."],
+[30,"Berkata kasar dapat membuat orang lain … .",["sakit hati","senang","bangga","tersenyum"],"Kata kasar melukai hati."],
+[30,"Anak yang suka berkata kasar akan … teman.",["dijauhi","disayang","dipuji","dicari"],"Teman tidak suka dengan kata kasar."],
+[31,"Berkata tidak sesuai kenyataan disebut … .",["berbohong","jujur","amanah","sabar"],"Bohong: tidak sesuai kenyataan."],
+[31,"Berbohong disebut juga … .",["dusta","jujur","amanah","sabar"],"Bohong = dusta."],
+[32,"Berkata sesuai kenyataan disebut … .",["jujur","bohong","dusta","sombong"],"Jujur: berkata benar."],
+[32,"Kebalikan dari berbohong adalah berkata … .",["jujur","kasar","keras","dusta"],"Bohong lawannya jujur."],
+[33,"Nabi yang berdakwah selama 950 tahun adalah Nabi … .",["Nuh a.s.","Adam a.s.","Ibrahim a.s.","Musa a.s."],"Nabi Nuh berdakwah 950 tahun."],
+[33,"Lama dakwah Nabi Nuh a.s. adalah … tahun.",["950","590","95","59"],"950 tahun."],
+[34,"Atas perintah Allah, Nabi Nuh a.s. membuat … yang besar.",["kapal","rumah","menara","jembatan"],"Kapal atau bahtera."],
+[34,"Nabi Nuh a.s. dan pengikutnya selamat karena naik ke atas … .",["kapal","gunung","pohon","unta"],"Mereka naik kapal sehingga selamat dari banjir."],
+[35,"Kaum Nabi Nuh a.s. yang tidak beriman ditenggelamkan oleh … .",["banjir besar","angin kencang","gempa","hujan batu"],"Azabnya adalah banjir besar."],
+[35,"Banjir besar adalah azab bagi kaum Nabi … .",["Nuh a.s.","Hud a.s.","Saleh a.s.","Lut a.s."],"Kaum Nabi Nuh ditenggelamkan banjir."],
+[36,"Pada zaman Nabi Nuh a.s., hujan turun selama 40 hari 40 … .",["malam","minggu","bulan","tahun"],"40 hari 40 malam (ikuti juga keterangan buku pelajaranmu)."],
+[36,"Bencana pada zaman Nabi Nuh a.s. yang berlangsung selama 40 hari adalah … .",["banjir besar","gempa bumi","angin topan","kemarau"],"Banjir besar (ikuti juga keterangan buku pelajaranmu)."],
+[37,"Walaupun diejek kaumnya, Nabi Nuh a.s. tetap … .",["sabar","marah","menyerah","membalas"],"Nabi Nuh sangat sabar."],
+[37,"Nabi Nuh a.s. membuat kapal karena … kepada perintah Allah.",["taat","ragu","lupa","bosan"],"Nabi Nuh taat kepada Allah."]
+];
+const MATG=[[0],[1],[2],[3,4],[6],[11],[10],[8],[7,12],[9],[5],[13],[14],[15],[16],[17],[19],[18],[20],[21],[22],[23],[24],[25],[27],[28,29],[26],[30,31],[32],[33],[34]];
+function grp(base,map,extra){const n=Math.max(...map,...extra.map(e=>e[0]))+1,g=Array.from({length:n},()=>[]);base.forEach((q,i)=>g[map[i]].push(q));extra.forEach(e=>g[e[0]].push(e.slice(1)));return g}
 const SUBJECTS=[
- {id:"pp",name:"Pendidikan Pancasila",pool:PP,ico:["🏁","🍭"],n:10},
- {id:"bin",name:"Bahasa Indonesia",pool:BIN,ico:["🏍️","🧁"],n:10},
- {id:"mat",name:"Matematika",pool:MAT,ico:["🏆","🍩"],n:10},
- {id:"fik",name:"Fikih",pool:FIK,ico:["🕌","🕌"],n:10},
- {id:"qh",name:"Al-Qur'an Hadis",pool:QH,ico:["📖","📖"],n:10},
- {id:"aa",name:"Akidah Akhlak",pool:AA,ico:["🌙","🌙"],n:10},
- {id:"num",name:"Numerasi: Berhitung Cepat",pool:NUM,ico:["⏱️","🍬"],n:10,gen:true,note:"Penjumlahan dan pengurangan sampai 20"},
- {id:"lit",name:"Literasi: Membaca",pool:LIT,ico:["📰","📚"],n:5,sets:true,note:"Baca teks, lalu jawab 5 pertanyaan"}
+ {id:"pp",name:"Pendidikan Pancasila",groups:grp(PP,PPG,PPX),ico:["🏁","🍭"]},
+ {id:"bin",name:"Bahasa Indonesia",groups:grp(BIN,BING,BINX),ico:["🏍️","🧁"]},
+ {id:"mat",name:"Matematika",groups:MATG.map(a=>a.map(i=>MAT[i])),ico:["🏆","🍩"],gen:true},
+ {id:"fik",name:"Fikih",groups:grp(FIK,FIKG,FIKX),ico:["🕌","🕌"]},
+ {id:"qh",name:"Al-Qur'an Hadis",groups:grp(QH,QHG,QHX),ico:["📖","📖"]},
+ {id:"aa",name:"Akidah Akhlak",groups:grp(AA,AAG,AAX),ico:["🌙","🌙"]},
+ {id:"num",name:"Numerasi: Berhitung Cepat",groups:Array.from({length:20},(_,i)=>i<10?NUM.slice(0,3):NUM.slice(3)),ico:["⏱️","🍬"],gen:true,keep:true},
+ {id:"lit",name:"Literasi: Membaca",groups:[0,1,2,3,4].map(i=>LIT.map(L=>L.q[i])),ico:["📰","📚"],sets:true,keep:true}
 ];
 const WORLD={
  moto:{name:"MotoGP",unit:"Sirkuit",runner:"🏍️",goal:"🏁",yes:["Gas pol! Benar!","Masyaallah, tepat!","Mantap, melesat!"],no:"Belum tepat, ayo coba lagi nanti",ranks:[[0,"Pembalap Pemula"],[200,"Pembalap Lincah"],[500,"Pembalap Hebat"],[1000,"Juara Podium"],[2000,"Juara Dunia"]],pt:"⚡"},
@@ -511,8 +827,8 @@ let S={profiles:{},active:null,sound:true,gone:[]};
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.profiles)S=Object.assign(S,j)}catch(e){}}
 function mergeIn(o){if(!o||!o.profiles)return;S.gone=uniq([...(S.gone||[]),...(o.gone||[])]);
   for(const id in o.profiles){const r=o.profiles[id],l=S.profiles[id];if(!l){S.profiles[id]=r;continue}
-    l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.mode=r.mode;l.t=r.t}
-    for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={best:0,stars:0,plays:0,ok:[]}),b=r.subj[k];a.best=Math.max(a.best,b.best||0);a.stars=Math.max(a.stars,b.stars||0);a.plays=Math.max(a.plays,b.plays||0);a.ok=uniq([...(a.ok||[]),...(b.ok||[])])}}
+    l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.mode=r.mode;l.run=r.run;l.t=r.t}
+    for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={best:0,stars:0,plays:0}),b=r.subj[k];a.best=Math.max(a.best||0,b.best||0);a.stars=Math.max(a.stars||0,b.stars||0);a.plays=Math.max(a.plays||0,b.plays||0);a.gk=uniq([...(a.gk||[]),...(b.gk||[])]);if(a.lk==null)a.lk=b.lk;a.vn=Object.assign({},b.vn,a.vn)}}
   for(const id of S.gone)delete S.profiles[id];if(!S.profiles[S.active])S.active=Object.keys(S.profiles)[0]||null}
 let cloudRef=null,cloudTimer=null,cloudBusy=false,cloudOn=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -556,7 +872,6 @@ const app=$("#app");
 function setWorld(t){document.documentElement.dataset.world=t}
 function starsHTML(n){return `<span class="stars" aria-label="${n} dari 3 bintang">`+[1,2,3].map(i=>`<i class="${i<=n?"on":""}">⭐</i>`).join("")+"</span>"}
 function rank(p){let r=W().ranks[0][1];for(const[x,n]of W().ranks)if(p>=x)r=n;return r}
-function poolSize(s){return s.sets?s.pool.length*5:s.pool.length}
 
 function render(){
   if(view!=="start"&&!prof())view="start";
@@ -582,18 +897,19 @@ function renderStart(){
 }
 function renderHome(){
   const p=prof(),w=W(),ti=theme()==="moto"?0:1;
-  const tot=SUBJECTS.reduce((a,s)=>a+((p.subj[s.id]||{}).stars||0),0);
+  const _=0,tot=SUBJECTS.reduce((a,s)=>a+((p.subj[s.id]||{}).stars||0),0);
   app.innerHTML=`<div class="top"><div><p class="tag muted">${w.name} · ${esc(rank(p.points))}</p><h2>Assalamu‘alaikum, ${esc(p.name)}!</h2></div>
    <div class="row"><span class="pill">${w.pt} ${p.points} poin</span><span class="pill">⭐ ${tot}/${SUBJECTS.length*3}</span>
    <button class="iconbtn" id="snd" aria-label="Suara">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
   <div class="stripe"></div>
-  <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Setiap putaran berisi soal yang diacak dari materi ASAS.</p>
-  <div class="card row spread"><div><b>Cara menjawab</b><p class="small muted">${p.mode==="isian"?"Ketik jawabanmu sendiri. Jawaban yang panjang tetap dipilih.":"Pilih satu jawaban A, B, C, atau D."}</p></div>
-   <div class="seg" role="group" aria-label="Cara menjawab"><button data-m="pilih" aria-pressed="${p.mode!=="isian"}">Pilihan</button><button data-m="isian" aria-pressed="${p.mode==="isian"}">✏️ Isian</button></div></div>
-  <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{};const m=Math.min((d.ok||[]).length,poolSize(s)),pc=Math.round(m/poolSize(s)*100);
+  <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Satu permainan memuat semua materi ASAS pelajaran itu. Soal yang keliru akan muncul lagi sampai benar, dan kamu boleh berhenti lalu melanjutkan kapan saja.</p>
+  <div class="card row spread"><div style="flex:1 1 200px"><b>Cara menjawab</b><p class="small muted">${p.mode==="isian"?"Ketik jawabanmu sendiri. Jawaban yang panjang tetap dipilih.":p.mode==="campur"?"Sebagian soal dipilih, sebagian diketik.":"Pilih satu jawaban A, B, C, atau D."}</p></div>
+   <div class="seg" role="group" aria-label="Cara menjawab">${[["pilih","Pilihan"],["isian","Isian"],["campur","Campuran"]].map(m=>`<button data-m="${m[0]}" aria-pressed="${(p.mode||"pilih")===m[0]}">${m[1]}</button>`).join("")}</div></div>
+  <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{},N=s.groups.length,m=Math.min((d.gk||[]).length,N),run=(p.run||{})[s.id],act=run&&run.q&&run.q.length;
     return `<button class="subj" data-s="${s.id}"><span class="no">${w.unit} ${i+1}</span><span class="ico">${s.ico[ti]}</span><span class="nm">${s.name}</span>${starsHTML(d.stars||0)}
-    ${s.gen?`<span class="small muted">${s.note}</span>`:`<div class="bar" aria-hidden="true"><span style="width:${pc}%"></span></div><span class="small muted">${m} dari ${poolSize(s)} soal sudah dikuasai</span>`}
-    <span class="small muted">${d.plays?`Skor terbaik ${d.best}/${s.n} · ${d.plays} kali main`:"Belum dimainkan"}</span></button>`}).join("")}</div>
+    <div class="bar" aria-hidden="true"><span style="width:${Math.round((act?run.n-run.q.length:m)/N*100)}%"></span></div>
+    <span class="small muted">${act?`▶ Lanjutkan: ${run.n-run.q.length} dari ${run.n} materi dikuasai`:`${N} materi dalam satu permainan`}</span>
+    <span class="small muted">${d.plays?`Tamat ${d.plays} kali · terbaik ${d.best}/${N} langsung benar`:"Belum pernah tamat"}</span></button>`}).join("")}</div>
   <p class="small muted center">${cloudOn?"☁️ Progres tersimpan di akun dan di perangkat ini.":"💾 Progres tersimpan otomatis di perangkat ini."}</p>`;
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.s));
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{p.mode=b.dataset.m;p.t=Date.now();save();render()});
@@ -601,60 +917,60 @@ function renderHome(){
   $("#menu").onclick=openMenu;
 }
 function build(item){const a=typeof item==="function"?item():item;const correct=a[1][0];return{q:a[0],opts:shuffle(uniq(a[1])),correct,wrongs:uniq(a[1]).filter(x=>x!==correct),exp:a[2]||"",vis:a[3]||""}}
-function startQuiz(id){
-  const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={best:0,stars:0,plays:0,ok:[]});d.ok=d.ok||[];
-  let qs=[];
-  if(s.sets){const order=shuffle(s.pool.map((_,i)=>i)).sort((a,b)=>setDone(d,a)-setDone(d,b));const k=order[0],set=s.pool[k];
-    qs=set.q.map((q,i)=>Object.assign(build(q),{vis:`<div class="passage">${set.t}</div>`,key:k*5+i}))}
-  else{const idx=shuffle(s.pool.map((_,i)=>i));const fresh=idx.filter(i=>!d.ok.includes(i)),old=idx.filter(i=>d.ok.includes(i));
-    let chosen=[...fresh,...old].slice(0,s.n);if(s.gen){chosen=[];for(let i=0;i<s.n;i++)chosen.push(i<5?R(0,2):R(3,5))}
-    qs=shuffle(chosen).map(i=>Object.assign(build(s.pool[i]),{key:i}))}
-  G={s,qs,i:0,score:0,combo:0,gained:0,wrong:[],answered:null};view="quiz";render();window.scrollTo(0,0)}
-function setDone(d,k){return [0,1,2,3,4].filter(i=>d.ok.includes(k*5+i)).length}
+function nextQ(){
+  const s=G.s,run=G.run,p=prof(),d=p.subj[s.id],g=run.q[0],vs=s.groups[g];d.vn=d.vn||{};
+  let vi;if(s.sets)vi=run.k;else{vi=(d.vn[g]==null?R(0,vs.length-1):d.vn[g])%vs.length;d.vn[g]=(vi+1)%vs.length}
+  const q=build(vs[vi]);if(s.sets)q.vis=`<div class="passage">${LIT[run.k].t}</div>`;
+  q.ty=typable(q)&&(p.mode==="isian"||(p.mode==="campur"&&Math.random()<.5));q.g=g;q.retry=run.miss.includes(g);G.cur=q}
+function startQuiz(id,fresh){
+  const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={best:0,stars:0,plays:0});d.gk=d.gk||[];p.run=p.run||{};
+  let run=p.run[id];
+  if(fresh||!run||!run.q||!run.q.length||run.q.some(g=>!s.groups[g])){const ids=s.groups.map((_,i)=>i);
+    if(s.sets)d.lk=((d.lk==null?R(0,LIT.length-1):d.lk+1))%LIT.length;
+    run=p.run[id]={q:s.keep?ids:shuffle(ids),n:ids.length,first:0,miss:[],gained:0,w:[],k:d.lk||0}}
+  G={s,run,combo:0};nextQ();p.t=Date.now();save();view="quiz";render();window.scrollTo(0,0)}
 function renderQuiz(){
-  const q=G.qs[G.i],w=W(),n=G.qs.length,pct=G.score/n*100,isAr=/[؀-ۿ]/.test(q.opts.join(""));
-  const isian=prof().mode==="isian",ty=isian&&typable(q),angka=/^\d+$/.test(norm(q.correct));
-  app.innerHTML=`<div class="top"><button class="btn ghost" id="keluar">← Keluar</button><span class="pill">${w.pt} ${G.gained} poin</span></div>
-  <div class="trackbox" aria-label="Kemajuan: ${G.score} benar"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
-  <div class="card qcard"><span class="qno">${esc(G.s.name)} · Soal ${G.i+1} dari ${n}</span>
+  const q=G.cur,run=G.run,w=W(),n=run.n,done=n-run.q.length,pct=done/n*100,p=prof();
+  app.innerHTML=`<div class="top"><div class="row"><button class="btn ghost" id="keluar">← Simpan & keluar</button><button class="btn ghost" id="ulang">↺ Ulang</button></div><span class="pill">${w.pt} ${run.gained} poin</span></div>
+  <div class="trackbox" aria-label="Kemajuan: ${done} dari ${n} materi dikuasai"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
+  <div class="card qcard"><span class="qno">${esc(G.s.name)} · ${done} dari ${n} materi dikuasai${q.retry?" · 🔁 coba lagi":""}</span>
    ${q.vis?`<div class="visual">${q.vis}</div>`:""}
    <div class="qtext"${/[؀-ۿ]{4}/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
-   ${ty?`<form class="typed" id="tf" autocomplete="off"><input type="text" id="jawab" ${angka?'inputmode="numeric"':""} maxlength="40" placeholder="Ketik jawabanmu di sini" aria-label="Jawabanmu" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Jawab</button></form><p class="small muted" id="th" role="alert"></p>`
-   :`${isian?'<p class="small muted">Jawaban soal ini panjang, jadi pilih salah satu.</p>':""}<div class="opts">${q.opts.map((o,i)=>`<button class="opt${isAr&&/[؀-ۿ]/.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>`}
+   ${q.ty?`<form class="typed" id="tf" autocomplete="off"><input type="text" id="jawab" ${/^\d+$/.test(norm(q.correct))?'inputmode="numeric"':""} maxlength="40" placeholder="Ketik jawabanmu di sini" aria-label="Jawabanmu" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Jawab</button></form><p class="small muted" id="th" role="alert"></p>`
+   :`${p.mode==="isian"?'<p class="small muted">Jawaban soal ini panjang, jadi pilih salah satu.</p>':""}<div class="opts">${q.opts.map((o,i)=>`<button class="opt${AR.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>`}
    <div id="fb"></div></div>`;
-  if(ty){const inp=$("#jawab");$("#tf").onsubmit=e=>{e.preventDefault();if(inp.disabled)return;const t=inp.value.trim();if(!key(t,false)){$("#th").textContent="Ketik jawabanmu dahulu, ya.";inp.focus();return}
+  $("#keluar").onclick=()=>{save();view="home";render()};
+  let sure=false;$("#ulang").onclick=e=>{if(!sure){sure=true;e.currentTarget.textContent="Ulang dari awal? Tekan lagi";return}startQuiz(G.s.id,true)};
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
+    app.querySelectorAll("[data-o]").forEach((x,k)=>{x.disabled=true;if(q.opts[k]===q.correct)x.classList.add("right");else if(k===i)x.classList.add("wrong")});resolve(q.opts[i]===q.correct,false)});
+  if(q.ty){const inp=$("#jawab");$("#tf").onsubmit=e=>{e.preventDefault();if(inp.disabled)return;const t=inp.value.trim();if(!key(t,false)){$("#th").textContent="Ketik jawabanmu dahulu, ya.";inp.focus();return}
     const ok=checkTyped(q,t);inp.disabled=true;$("#tf button").disabled=true;inp.classList.add(ok?"right":"wrong");resolve(ok,true)};try{inp.focus({preventScroll:true})}catch(e){}}
-  $("#keluar").onclick=()=>{view="home";render()};
-  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
 }
-function answer(i){
-  const q=G.qs[G.i],ok=q.opts[i]===q.correct;
-  app.querySelectorAll("[data-o]").forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.correct)b.classList.add("right");else if(k===i)b.classList.add("wrong")});
-  resolve(ok,false)}
 function resolve(ok,typed){
-  const q=G.qs[G.i],w=W(),p=prof(),d=p.subj[G.s.id];
-  if(ok){G.score++;G.combo++;const pts=10+(G.combo>=3?5:0)+(typed?5:0);G.gained+=pts;p.points+=pts;if(!G.s.gen&&!d.ok.includes(q.key))d.ok.push(q.key);beep([[660,.1],[880,.18]]);
-    const n=G.qs.length,pct=G.score/n*100;$(".trackfill").style.width=pct+"%";$(".runner").style.left=Math.max(4,Math.min(pct,94))+"%";app.querySelector(".pill").textContent=`${w.pt} ${G.gained} poin`}
-  else{G.combo=0;G.wrong.push(q);beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
+  const q=G.cur,run=G.run,w=W(),p=prof(),d=p.subj[G.s.id];
+  if(ok){run.q.shift();if(!q.retry)run.first++;G.combo++;const pts=(q.retry?5:10)+(G.combo>=3?5:0)+(typed?5:0);run.gained+=pts;p.points+=pts;if(!d.gk.includes(q.g))d.gk.push(q.g);beep([[660,.1],[880,.18]]);
+    const pct=(run.n-run.q.length)/run.n*100;$(".trackfill").style.width=pct+"%";$(".runner").style.left=Math.max(4,Math.min(pct,94))+"%";app.querySelector(".pill").textContent=`${w.pt} ${run.gained} poin`}
+  else{G.combo=0;if(!run.miss.includes(q.g))run.miss.push(q.g);if(!run.w.some(x=>x[0]===q.q)&&run.w.length<40)run.w.push([q.q,q.correct]);run.q.push(run.q.shift());beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
   p.t=Date.now();save();
-  const last=G.i===G.qs.length-1;
-  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(typed?" Bonus mengetik +5.":"")+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):esc(w.no)}</b>${ok?"":`<span>Jawaban yang benar: <strong${/[؀-ۿ]/.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>
+  const last=!run.q.length;
+  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(typed?" Bonus mengetik +5.":"")+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):"Belum tepat"}</b>${ok?"":`<span>Jawaban yang benar: <strong${AR.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>${ok?"":"<span>Materi ini akan muncul lagi sampai kamu bisa.</span>"}
    <div><button class="btn" id="next">${last?"Lihat hasil":"Lanjut →"}</button></div></div>`;
-  const nb=$("#next");nb.onclick=()=>{if(last)finish();else{G.i++;render();window.scrollTo(0,0)}};nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const nb=$("#next");nb.onclick=()=>{if(last)finish();else{nextQ();save();render();window.scrollTo(0,0)}};nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function finish(){
-  const p=prof(),d=p.subj[G.s.id],n=G.qs.length,r=G.score/n;
-  G.stars=r>=.9?3:r>=.7?2:r>=.5?1:0;d.plays=(d.plays||0)+1;d.best=Math.max(d.best||0,G.score);d.stars=Math.max(d.stars||0,G.stars);
-  if(G.stars===3){p.points+=20;G.gained+=20}p.t=Date.now();save();
-  beep(G.stars?[[523,.12],[659,.12],[784,.12],[1047,.3]]:[[392,.2],[330,.3]]);view="result";render();window.scrollTo(0,0)}
+  const p=prof(),id=G.s.id,d=p.subj[id],run=G.run,r=run.first/run.n;
+  const stars=r>=.9?3:r>=.7?2:1;d.plays=(d.plays||0)+1;d.best=Math.max(d.best||0,run.first);d.stars=Math.max(d.stars||0,stars);
+  let gained=run.gained;if(stars===3){p.points+=20;gained+=20}
+  G.res={first:run.first,n:run.n,gained,w:run.w,stars};delete p.run[id];p.t=Date.now();save();
+  beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);view="result";render();window.scrollTo(0,0)}
 function renderResult(){
-  const w=W(),n=G.qs.length;
-  const msg=G.stars===3?"Masyaallah, luar biasa!":G.stars===2?"Alhamdulillah, hebat!":G.stars===1?"Alhamdulillah, terus berlatih ya!":"Tetap semangat, ayo coba lagi!";
-  app.innerHTML=`<div class="card hero"><div class="logo">${G.stars?w.goal+w.runner:"💪"}</div><h1>${msg}</h1><div class="bigstars">${starsHTML(G.stars)}</div>
-   <p style="font-size:22px;font-weight:900">${G.score} dari ${n} benar</p><p class="muted">${esc(G.s.name)} · +${G.gained} poin${G.stars===3?" (termasuk bonus 20)":""}</p>
-   <div class="row" style="justify-content:center"><button class="btn" id="lagi">Main lagi</button><button class="btn ghost" id="pulang">Pilih pelajaran</button></div></div>
-  ${G.wrong.length?`<div class="card"><h3>Ayo pelajari lagi</h3><div class="review" style="margin-top:10px">${G.wrong.map(q=>`<div>${esc(q.q)}\n<b>Jawaban: ${esc(q.correct)}</b></div>`).join("")}</div></div>`:""}`;
-  $("#lagi").onclick=()=>startQuiz(G.s.id);$("#pulang").onclick=()=>{view="home";render()};
+  const w=W(),r=G.res;if(!r){view="home";return render()}
+  const msg=r.stars===3?"Masyaallah, luar biasa!":r.stars===2?"Alhamdulillah, hebat!":"Alhamdulillah, selesai!";
+  app.innerHTML=`<div class="card hero"><div class="logo">${w.goal+w.runner}</div><h1>${msg}</h1><div class="bigstars">${starsHTML(r.stars)}</div>
+   <p style="font-size:22px;font-weight:900">Semua ${r.n} materi sudah kamu kuasai</p><p>${r.first} materi langsung benar pada jawaban pertama.</p><p class="muted">${esc(G.s.name)} · +${r.gained} poin${r.stars===3?" (termasuk bonus 20)":""}</p>
+   <div class="row" style="justify-content:center"><button class="btn" id="lagi">Main lagi dengan soal lain</button><button class="btn ghost" id="pulang">Pilih pelajaran</button></div></div>
+  ${r.w.length?`<div class="card"><h3>Materi yang sempat keliru, ayo pelajari lagi</h3><div class="review" style="margin-top:10px">${r.w.map(x=>`<div>${esc(x[0])}\n<b>Jawaban: ${esc(x[1])}</b></div>`).join("")}</div></div>`:""}`;
+  $("#lagi").onclick=()=>startQuiz(G.s.id,true);$("#pulang").onclick=()=>{view="home";render()};
 }
 /* ---- jendela pengaturan ---- */
 const modal=$("#modal");
