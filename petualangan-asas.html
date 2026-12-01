@@ -589,7 +589,7 @@ function renderQuiz(){
   <div class="trackbox" aria-label="Kemajuan: ${G.score} benar"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
   <div class="card qcard"><span class="qno">${esc(G.s.name)} · Soal ${G.i+1} dari ${n}</span>
    ${q.vis?`<div class="visual">${q.vis}</div>`:""}
-   <div class="qtext"${/[؀-ۿ]/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
+   <div class="qtext"${/[؀-ۿ]{4}/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
    <div class="opts">${q.opts.map((o,i)=>`<button class="opt${isAr&&/[؀-ۿ]/.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>
    <div id="fb"></div></div>`;
   $("#keluar").onclick=()=>{view="home";render()};
