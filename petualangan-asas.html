@@ -816,6 +816,12 @@ const SUBJECTS=[
  {id:"num",name:"Numerasi: Berhitung Cepat",groups:Array.from({length:20},(_,i)=>i<10?NUM.slice(0,3):NUM.slice(3)),ico:["⏱️","🍬"],gen:true,keep:true},
  {id:"lit",name:"Literasi: Membaca",groups:[0,1,2,3,4].map(i=>LIT.map(L=>L.q[i])),ico:["📰","📚"],sets:true,keep:true}
 ];
+SUBJECTS.forEach(s=>{if(s.sets){s.stages=LIT.map(()=>[0,1,2,3,4]);s.names=["Kerja Bakti di Hari Minggu","Bekal Sehat Aisyah","Menyeberang Jalan"];return}
+  const N=s.groups.length,B=s.id==="num"?2:Math.ceil(N/10),sz=Math.ceil(N/B);s.stages=[];for(let i=0;i<N;i+=sz)s.stages.push(s.groups.map((_,j)=>j).slice(i,i+sz));
+  if(s.id==="num")s.names=["Penjumlahan sampai 20","Pengurangan sampai 20"]});
+const stOf=(p,s)=>((p.subj[s.id]||{}).st)||{};
+const starSum=(p,s)=>s.stages.reduce((a,_,k)=>a+((stOf(p,s)[k]||{}).stars||0),0);
+const runOf=(p,s,k)=>{const r=(p.run||{})[s.id+":"+k];return r&&r.q&&r.q.length?r:null};
 const WORLD={
  moto:{name:"MotoGP",unit:"Sirkuit",runner:"🏍️",goal:"🏁",yes:["Gas pol! Benar!","Masyaallah, tepat!","Mantap, melesat!"],no:"Belum tepat, ayo coba lagi nanti",ranks:[[0,"Pembalap Pemula"],[200,"Pembalap Lincah"],[500,"Pembalap Hebat"],[1000,"Juara Podium"],[2000,"Juara Dunia"]],pt:"⚡"},
  candy:{name:"Candy World",unit:"Pulau",runner:"🦋",goal:"🍰",yes:["Manis sekali! Benar!","Masyaallah, tepat!","Hebat, dapat permen!"],no:"Belum tepat, ayo coba lagi nanti",ranks:[[0,"Peri Gula"],[200,"Putri Permen"],[500,"Putri Cokelat"],[1000,"Bintang Pelangi"],[2000,"Ratu Candy World"]],pt:"🍬"}
@@ -828,7 +834,7 @@ function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.profil
 function mergeIn(o){if(!o||!o.profiles)return;S.gone=uniq([...(S.gone||[]),...(o.gone||[])]);
   for(const id in o.profiles){const r=o.profiles[id],l=S.profiles[id];if(!l){S.profiles[id]=r;continue}
     l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.mode=r.mode;l.run=r.run;l.t=r.t}
-    for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={best:0,stars:0,plays:0}),b=r.subj[k];a.best=Math.max(a.best||0,b.best||0);a.stars=Math.max(a.stars||0,b.stars||0);a.plays=Math.max(a.plays||0,b.plays||0);a.gk=uniq([...(a.gk||[]),...(b.gk||[])]);if(a.lk==null)a.lk=b.lk;a.vn=Object.assign({},b.vn,a.vn)}}
+    for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={}),b=r.subj[k];a.st=a.st||{};for(const j in b.st||{}){const x=a.st[j]||(a.st[j]={}),y=b.st[j];for(const f of["stars","best","plays"])x[f]=Math.max(x[f]||0,y[f]||0)}a.gk=uniq([...(a.gk||[]),...(b.gk||[])]);a.vn=Object.assign({},b.vn,a.vn)}}
   for(const id of S.gone)delete S.profiles[id];if(!S.profiles[S.active])S.active=Object.keys(S.profiles)[0]||null}
 let cloudRef=null,cloudTimer=null,cloudBusy=false,cloudOn=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -867,7 +873,7 @@ function checkTyped(q,text){const so=sortable(q.correct),t=key(text,so),ok=forms
   const d=lev(t,c);return c.length>=5&&d<=(c.length>=9?2:1)&&bad.every(w=>lev(t,w)>d)}
 
 /* ============ TAMPILAN ============ */
-let view="start",G=null,draftTheme="moto";
+let view="start",G=null,draftTheme="moto",curS="pp";
 const app=$("#app");
 function setWorld(t){document.documentElement.dataset.world=t}
 function starsHTML(n){return `<span class="stars" aria-label="${n} dari 3 bintang">`+[1,2,3].map(i=>`<i class="${i<=n?"on":""}">⭐</i>`).join("")+"</span>"}
@@ -876,7 +882,7 @@ function rank(p){let r=W().ranks[0][1];for(const[x,n]of W().ranks)if(p>=x)r=n;re
 function render(){
   if(view!=="start"&&!prof())view="start";
   setWorld(view==="start"?draftTheme:theme());
-  ({start:renderStart,home:renderHome,quiz:renderQuiz,result:renderResult})[view]();
+  ({start:renderStart,home:renderHome,stages:renderStages,quiz:renderQuiz,result:renderResult})[view]();
 }
 function renderStart(){
   const list=Object.entries(S.profiles);
@@ -897,50 +903,61 @@ function renderStart(){
 }
 function renderHome(){
   const p=prof(),w=W(),ti=theme()==="moto"?0:1;
-  const _=0,tot=SUBJECTS.reduce((a,s)=>a+((p.subj[s.id]||{}).stars||0),0);
+  const tot=SUBJECTS.reduce((a,s)=>a+starSum(p,s),0),totMax=SUBJECTS.reduce((a,s)=>a+s.stages.length*3,0);
   app.innerHTML=`<div class="top"><div><p class="tag muted">${w.name} · ${esc(rank(p.points))}</p><h2>Assalamu‘alaikum, ${esc(p.name)}!</h2></div>
-   <div class="row"><span class="pill">${w.pt} ${p.points} poin</span><span class="pill">⭐ ${tot}/${SUBJECTS.length*3}</span>
+   <div class="row"><span class="pill">${w.pt} ${p.points} poin</span><span class="pill">⭐ ${tot}/${totMax}</span>
    <button class="iconbtn" id="snd" aria-label="Suara">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
   <div class="stripe"></div>
-  <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Satu permainan memuat semua materi ASAS pelajaran itu. Soal yang keliru akan muncul lagi sampai benar, dan kamu boleh berhenti lalu melanjutkan kapan saja.</p>
+  <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Setiap pelajaran dibagi menjadi beberapa babak pendek. Tamatkan semua babak untuk menguasai seluruh materi ASAS.</p>
   <div class="card row spread"><div style="flex:1 1 200px"><b>Cara menjawab</b><p class="small muted">${p.mode==="isian"?"Ketik jawabanmu sendiri. Jawaban yang panjang tetap dipilih.":p.mode==="campur"?"Sebagian soal dipilih, sebagian diketik.":"Pilih satu jawaban A, B, C, atau D."}</p></div>
    <div class="seg" role="group" aria-label="Cara menjawab">${[["pilih","Pilihan"],["isian","Isian"],["campur","Campuran"]].map(m=>`<button data-m="${m[0]}" aria-pressed="${(p.mode||"pilih")===m[0]}">${m[1]}</button>`).join("")}</div></div>
-  <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{},N=s.groups.length,m=Math.min((d.gk||[]).length,N),run=(p.run||{})[s.id],act=run&&run.q&&run.q.length;
-    return `<button class="subj" data-s="${s.id}"><span class="no">${w.unit} ${i+1}</span><span class="ico">${s.ico[ti]}</span><span class="nm">${s.name}</span>${starsHTML(d.stars||0)}
-    <div class="bar" aria-hidden="true"><span style="width:${Math.round((act?run.n-run.q.length:m)/N*100)}%"></span></div>
-    <span class="small muted">${act?`▶ Lanjutkan: ${run.n-run.q.length} dari ${run.n} materi dikuasai`:`${N} materi dalam satu permainan`}</span>
-    <span class="small muted">${d.plays?`Tamat ${d.plays} kali · terbaik ${d.best}/${N} langsung benar`:"Belum pernah tamat"}</span></button>`}).join("")}</div>
+  <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{},N=s.groups.length,B=s.stages.length,st=d.st||{},fin=s.stages.filter((_,k)=>(st[k]||{}).plays).length,act=s.stages.some((_,k)=>runOf(p,s,k));
+    return `<button class="subj" data-s="${s.id}"><span class="no">${w.unit} ${i+1}</span><span class="ico">${s.ico[ti]}</span><span class="nm">${s.name}</span><span class="small" style="font-weight:900">⭐ ${starSum(p,s)}/${B*3}</span>
+    <div class="bar" aria-hidden="true"><span style="width:${Math.round(fin/B*100)}%"></span></div>
+    <span class="small muted">${fin} dari ${B} babak tamat · ${N} materi</span>
+    ${act?'<span class="small muted">▶ Ada babak yang belum selesai</span>':""}</button>`}).join("")}</div>
   <p class="small muted center">${cloudOn?"☁️ Progres tersimpan di akun dan di perangkat ini.":"💾 Progres tersimpan otomatis di perangkat ini."}</p>`;
-  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.s));
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{curS=b.dataset.s;view="stages";render();window.scrollTo(0,0)});
   app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{p.mode=b.dataset.m;p.t=Date.now();save();render()});
   $("#snd").onclick=()=>{S.sound=!S.sound;save();render()};
   $("#menu").onclick=openMenu;
 }
 function build(item){const a=typeof item==="function"?item():item;const correct=a[1][0];return{q:a[0],opts:shuffle(uniq(a[1])),correct,wrongs:uniq(a[1]).filter(x=>x!==correct),exp:a[2]||"",vis:a[3]||""}}
 function nextQ(){
-  const s=G.s,run=G.run,p=prof(),d=p.subj[s.id],g=run.q[0],vs=s.groups[g];d.vn=d.vn||{};
-  let vi;if(s.sets)vi=run.k;else{vi=(d.vn[g]==null?R(0,vs.length-1):d.vn[g])%vs.length;d.vn[g]=(vi+1)%vs.length}
-  const q=build(vs[vi]);if(s.sets)q.vis=`<div class="passage">${LIT[run.k].t}</div>`;
+  const s=G.s,run=G.run,p=prof(),d=p.subj[s.id],g=run.q[0],vs=s.groups[g];d.vn=d.vn||{};run.lm=run.lm||{};
+  let q;for(let t=0;t<8;t++){let vi;if(s.sets)vi=G.k;else{vi=(d.vn[g]==null?R(0,vs.length-1):d.vn[g])%vs.length;d.vn[g]=(vi+1)%vs.length}
+    q=build(vs[vi]);if(s.sets||run.lm[g]!==q.q+"|"+q.correct)break}
+  if(s.sets)q.vis=`<div class="passage">${LIT[G.k].t}</div>`;
   q.ty=typable(q)&&(p.mode==="isian"||(p.mode==="campur"&&Math.random()<.5));q.g=g;q.retry=run.miss.includes(g);G.cur=q}
-function startQuiz(id,fresh){
-  const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={best:0,stars:0,plays:0});d.gk=d.gk||[];p.run=p.run||{};
-  let run=p.run[id];
-  if(fresh||!run||!run.q||!run.q.length||run.q.some(g=>!s.groups[g])){const ids=s.groups.map((_,i)=>i);
-    if(s.sets)d.lk=((d.lk==null?R(0,LIT.length-1):d.lk+1))%LIT.length;
-    run=p.run[id]={q:s.keep?ids:shuffle(ids),n:ids.length,first:0,miss:[],gained:0,w:[],k:d.lk||0}}
-  G={s,run,combo:0};nextQ();p.t=Date.now();save();view="quiz";render();window.scrollTo(0,0)}
+function startQuiz(id,k,fresh){
+  const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={});d.gk=d.gk||[];d.st=d.st||{};p.run=p.run||{};
+  const rk=id+":"+k,ids=s.stages[k];let run=p.run[rk];
+  if(fresh||!run||!run.q||!run.q.length||run.q.some(g=>!ids.includes(g)))run=p.run[rk]={q:s.keep?ids.slice():shuffle(ids),n:ids.length,first:0,miss:[],gained:0,w:[],lm:{}};
+  G={s,k,run,combo:0};nextQ();p.t=Date.now();save();view="quiz";render();window.scrollTo(0,0)}
+function renderStages(){
+  const s=SUBJECTS.find(x=>x.id===curS),p=prof(),w=W(),ti=theme()==="moto"?0:1,st=stOf(p,s);
+  app.innerHTML=`<div class="top"><button class="btn ghost" id="balik">← Semua pelajaran</button><span class="pill">⭐ ${starSum(p,s)}/${s.stages.length*3}</span></div>
+  <div><p class="tag muted">${s.ico[ti]} ${s.stages.length} babak · ${s.groups.length} materi</p><h2>${esc(s.name)}</h2></div><div class="stripe"></div>
+  <p class="muted">Selesaikan semua babak untuk menguasai seluruh materi. Soal yang keliru akan muncul lagi dengan soal yang berbeda sampai benar.</p>
+  <div class="grid">${s.stages.map((ids,k)=>{const d=st[k]||{},run=runOf(p,s,k);
+    return `<button class="subj" data-k="${k}"><span class="no">Babak ${k+1}</span><span class="nm">${esc(s.names?s.names[k]:ids.length+" materi")}</span>${starsHTML(d.stars||0)}
+    <div class="bar" aria-hidden="true"><span style="width:${run?Math.round((run.n-run.q.length)/run.n*100):d.plays?100:0}%"></span></div>
+    <span class="small muted">${run?`▶ Lanjutkan: ${run.n-run.q.length} dari ${run.n} materi`:d.plays?`✅ Tamat ${d.plays} kali · terbaik ${d.best}/${ids.length} langsung benar`:"Belum dimainkan"}</span></button>`}).join("")}</div>`;
+  $("#balik").onclick=()=>{view="home";render()};
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>startQuiz(s.id,+b.dataset.k));
+}
 function renderQuiz(){
   const q=G.cur,run=G.run,w=W(),n=run.n,done=n-run.q.length,pct=done/n*100,p=prof();
   app.innerHTML=`<div class="top"><div class="row"><button class="btn ghost" id="keluar">← Simpan & keluar</button><button class="btn ghost" id="ulang">↺ Ulang</button></div><span class="pill">${w.pt} ${run.gained} poin</span></div>
   <div class="trackbox" aria-label="Kemajuan: ${done} dari ${n} materi dikuasai"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
-  <div class="card qcard"><span class="qno">${esc(G.s.name)} · ${done} dari ${n} materi dikuasai${q.retry?" · 🔁 coba lagi":""}</span>
+  <div class="card qcard"><span class="qno">${esc(G.s.name)} · Babak ${G.k+1} · ${done} dari ${n} materi dikuasai${q.retry?" · 🔁 coba lagi":""}</span>
    ${q.vis?`<div class="visual">${q.vis}</div>`:""}
    <div class="qtext"${/[؀-ۿ]{4}/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
    ${q.ty?`<form class="typed" id="tf" autocomplete="off"><input type="text" id="jawab" ${/^\d+$/.test(norm(q.correct))?'inputmode="numeric"':""} maxlength="40" placeholder="Ketik jawabanmu di sini" aria-label="Jawabanmu" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Jawab</button></form><p class="small muted" id="th" role="alert"></p>`
    :`${p.mode==="isian"?'<p class="small muted">Jawaban soal ini panjang, jadi pilih salah satu.</p>':""}<div class="opts">${q.opts.map((o,i)=>`<button class="opt${AR.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>`}
    <div id="fb"></div></div>`;
-  $("#keluar").onclick=()=>{save();view="home";render()};
-  let sure=false;$("#ulang").onclick=e=>{if(!sure){sure=true;e.currentTarget.textContent="Ulang dari awal? Tekan lagi";return}startQuiz(G.s.id,true)};
+  $("#keluar").onclick=()=>{save();curS=G.s.id;view="stages";render()};
+  let sure=false;$("#ulang").onclick=e=>{if(!sure){sure=true;e.currentTarget.textContent="Ulang dari awal? Tekan lagi";return}startQuiz(G.s.id,G.k,true)};
   app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
     app.querySelectorAll("[data-o]").forEach((x,k)=>{x.disabled=true;if(q.opts[k]===q.correct)x.classList.add("right");else if(k===i)x.classList.add("wrong")});resolve(q.opts[i]===q.correct,false)});
   if(q.ty){const inp=$("#jawab");$("#tf").onsubmit=e=>{e.preventDefault();if(inp.disabled)return;const t=inp.value.trim();if(!key(t,false)){$("#th").textContent="Ketik jawabanmu dahulu, ya.";inp.focus();return}
@@ -950,27 +967,27 @@ function resolve(ok,typed){
   const q=G.cur,run=G.run,w=W(),p=prof(),d=p.subj[G.s.id];
   if(ok){run.q.shift();if(!q.retry)run.first++;G.combo++;const pts=(q.retry?5:10)+(G.combo>=3?5:0)+(typed?5:0);run.gained+=pts;p.points+=pts;if(!d.gk.includes(q.g))d.gk.push(q.g);beep([[660,.1],[880,.18]]);
     const pct=(run.n-run.q.length)/run.n*100;$(".trackfill").style.width=pct+"%";$(".runner").style.left=Math.max(4,Math.min(pct,94))+"%";app.querySelector(".pill").textContent=`${w.pt} ${run.gained} poin`}
-  else{G.combo=0;if(!run.miss.includes(q.g))run.miss.push(q.g);if(!run.w.some(x=>x[0]===q.q)&&run.w.length<40)run.w.push([q.q,q.correct]);run.q.push(run.q.shift());beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
+  else{G.combo=0;if(!run.miss.includes(q.g))run.miss.push(q.g);if(!run.w.some(x=>x[0]===q.q)&&run.w.length<40)run.w.push([q.q,q.correct]);run.lm=run.lm||{};run.lm[q.g]=q.q+"|"+q.correct;run.q.push(run.q.shift());beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
   p.t=Date.now();save();
   const last=!run.q.length;
-  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(typed?" Bonus mengetik +5.":"")+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):"Belum tepat"}</b>${ok?"":`<span>Jawaban yang benar: <strong${AR.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>${ok?"":"<span>Materi ini akan muncul lagi sampai kamu bisa.</span>"}
+  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(typed?" Bonus mengetik +5.":"")+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):"Belum tepat"}</b>${ok?"":`<span>Jawaban yang benar: <strong${AR.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>${ok?"":"<span>Materi ini akan muncul lagi dengan soal yang berbeda.</span>"}
    <div><button class="btn" id="next">${last?"Lihat hasil":"Lanjut →"}</button></div></div>`;
   const nb=$("#next");nb.onclick=()=>{if(last)finish();else{nextQ();save();render();window.scrollTo(0,0)}};nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function finish(){
   const p=prof(),id=G.s.id,d=p.subj[id],run=G.run,r=run.first/run.n;
-  const stars=r>=.9?3:r>=.7?2:1;d.plays=(d.plays||0)+1;d.best=Math.max(d.best||0,run.first);d.stars=Math.max(d.stars||0,stars);
+  const stars=r>=.9?3:r>=.7?2:1,st=d.st[G.k]||(d.st[G.k]={});st.plays=(st.plays||0)+1;st.best=Math.max(st.best||0,run.first);st.stars=Math.max(st.stars||0,stars);
   let gained=run.gained;if(stars===3){p.points+=20;gained+=20}
-  G.res={first:run.first,n:run.n,gained,w:run.w,stars};delete p.run[id];p.t=Date.now();save();
+  G.res={first:run.first,n:run.n,gained,w:run.w,stars};delete p.run[id+":"+G.k];p.t=Date.now();save();
   beep([[523,.12],[659,.12],[784,.12],[1047,.3]]);view="result";render();window.scrollTo(0,0)}
 function renderResult(){
   const w=W(),r=G.res;if(!r){view="home";return render()}
   const msg=r.stars===3?"Masyaallah, luar biasa!":r.stars===2?"Alhamdulillah, hebat!":"Alhamdulillah, selesai!";
   app.innerHTML=`<div class="card hero"><div class="logo">${w.goal+w.runner}</div><h1>${msg}</h1><div class="bigstars">${starsHTML(r.stars)}</div>
-   <p style="font-size:22px;font-weight:900">Semua ${r.n} materi sudah kamu kuasai</p><p>${r.first} materi langsung benar pada jawaban pertama.</p><p class="muted">${esc(G.s.name)} · +${r.gained} poin${r.stars===3?" (termasuk bonus 20)":""}</p>
-   <div class="row" style="justify-content:center"><button class="btn" id="lagi">Main lagi dengan soal lain</button><button class="btn ghost" id="pulang">Pilih pelajaran</button></div></div>
+   <p style="font-size:22px;font-weight:900">Babak ${G.k+1} tamat: ${r.n} materi sudah kamu kuasai</p><p>${r.first} materi langsung benar pada jawaban pertama.</p><p class="muted">${esc(G.s.name)} · +${r.gained} poin${r.stars===3?" (termasuk bonus 20)":""}</p>
+   <div class="row" style="justify-content:center">${G.k+1<G.s.stages.length?'<button class="btn" id="maju">Babak berikutnya →</button>':''}<button class="btn ghost" id="lagi">Ulangi dengan soal lain</button><button class="btn ghost" id="pulang">Daftar babak</button></div></div>
   ${r.w.length?`<div class="card"><h3>Materi yang sempat keliru, ayo pelajari lagi</h3><div class="review" style="margin-top:10px">${r.w.map(x=>`<div>${esc(x[0])}\n<b>Jawaban: ${esc(x[1])}</b></div>`).join("")}</div></div>`:""}`;
-  $("#lagi").onclick=()=>startQuiz(G.s.id,true);$("#pulang").onclick=()=>{view="home";render()};
+  $("#lagi").onclick=()=>startQuiz(G.s.id,G.k,true);$("#pulang").onclick=()=>{curS=G.s.id;view="stages";render()};const mj=$("#maju");if(mj)mj.onclick=()=>startQuiz(G.s.id,G.k+1);
 }
 /* ---- jendela pengaturan ---- */
 const modal=$("#modal");
