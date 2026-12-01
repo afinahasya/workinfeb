@@ -1,0 +1,662 @@
+<title>Petualangan ASAS Kelas 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;900&family=Russo+One&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<style>
+/* Tata letak: satu kolom lebar maksimal 720px; lintasan balap/jalur permen di atas soal, pilihan jawaban besar di bawah. */
+:root{
+  --bg:#12141d; --bg2:#1c2030; --card:#232838; --line:#39405a; --fg:#f4f6fb; --muted:#aab2c8;
+  --accent:#ff2e2e; --accent-fg:#ffffff; --accent2:#ffd21f; --ok:#2fd27a; --bad:#ff6b6b; --okbg:#143d2a; --badbg:#4a1d22;
+  --display:"Russo One","Baloo 2","Trebuchet MS",sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --radius:16px; --track:#2b3044;
+  color-scheme:dark;
+}
+:root[data-world="candy"]{
+  --bg:#ffeef6; --bg2:#ffe0ee; --card:#ffffff; --line:#f6bcd6; --fg:#4a1d47; --muted:#8a5a86;
+  --accent:#e23a8e; --accent-fg:#ffffff; --accent2:#7b4fd8; --ok:#149c6e; --bad:#d6336c; --okbg:#d9f7ea; --badbg:#ffe0e6;
+  --display:"Baloo 2","Trebuchet MS",sans-serif; --radius:24px; --track:#ffd3e6;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 28px;
+  background-image:repeating-linear-gradient(135deg,transparent 0 22px,var(--bg2) 22px 44px);background-attachment:fixed}
+:root[data-world="candy"] body{background-image:radial-gradient(circle at 12px 12px,var(--bg2) 6px,transparent 7px);background-size:44px 44px}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15;font-weight:800}
+h1{font-size:clamp(28px,7vw,44px)} h2{font-size:clamp(21px,5vw,28px)} h3{font-size:19px}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:999px;
+  background:var(--accent);color:var(--accent-fg);font-family:var(--display);font-size:19px;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none;font-family:var(--body);font-weight:900;font-size:16px;min-height:44px;padding:6px 16px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+.center{text-align:center;align-items:center}
+/* kepala */
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:900;font-variant-numeric:tabular-nums}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-size:20px}
+/* awal */
+.hero{padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.hero .logo{font-size:56px;line-height:1}
+.stripe{height:14px;border-radius:7px;width:100%;background:repeating-linear-gradient(90deg,var(--fg) 0 14px,transparent 14px 28px);opacity:.85}
+:root[data-world="candy"] .stripe{background:repeating-linear-gradient(120deg,var(--accent) 0 14px,#fff 14px 28px,var(--accent2) 28px 42px,#fff 42px 56px);opacity:1}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.world{border-radius:22px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;border:4px solid transparent;min-height:150px}
+.world .big{font-size:44px;line-height:1}
+.world b{font-size:22px;font-family:"Russo One",sans-serif;font-weight:400}
+.world.moto{background:linear-gradient(160deg,#1c2030,#0b0c12);color:#fff;border-color:#39405a}
+.world.moto .tag{color:#ffd21f}
+.world.candy{background:linear-gradient(160deg,#ffd6ea,#e9d8ff);color:#4a1d47;border-color:#f6bcd6}
+.world.candy b{font-family:"Baloo 2",sans-serif;font-weight:800}
+.world.candy .tag{color:#b01f6b}
+.world[aria-pressed="true"]{border-color:var(--accent2);box-shadow:0 0 0 4px var(--accent)}
+.tag{font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+input[type=text],textarea{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+textarea{min-height:90px;font-size:13px;word-break:break-all}
+label{font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:900}
+/* peta pelajaran */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.subj{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:transform .12s}
+.subj:hover{transform:translateY(-3px);border-color:var(--accent)}
+.subj .ico{font-size:38px;line-height:1}
+.subj .no{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+:root[data-world="candy"] .subj .no{color:var(--accent)}
+.subj .nm{font-family:var(--display);font-size:19px;line-height:1.15}
+.stars{letter-spacing:2px;font-size:20px}
+.stars i{font-style:normal;opacity:.25;filter:grayscale(1)}
+.stars i.on{opacity:1;filter:none}
+.bar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--ok);border-radius:5px}
+/* kuis */
+.trackbox{position:relative;height:64px;margin:0 6px}
+.trackline{position:absolute;left:0;right:0;top:36px;height:16px;border-radius:8px;background:var(--track);border:2px solid var(--line);
+  background-image:repeating-linear-gradient(90deg,transparent 0 16px,var(--muted) 16px 30px);background-size:100% 2px;background-repeat:no-repeat;background-position:0 5px}
+.trackfill{position:absolute;left:0;top:36px;height:16px;border-radius:8px;background:var(--accent);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.runner{position:absolute;top:0;font-size:36px;line-height:1;transform:translateX(-50%);transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.runner span{display:inline-block}
+:root:not([data-world="candy"]) .runner span{transform:scaleX(-1)}
+.finish{position:absolute;right:-8px;top:2px;font-size:30px}
+.qcard{display:flex;flex-direction:column;gap:14px}
+.qno{font-weight:900;color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtext{font-size:clamp(19px,4.6vw,23px);font-weight:700;line-height:1.4;white-space:pre-line}
+.visual{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center;overflow-x:auto;font-size:30px;line-height:1.35}
+.visual .num{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:60px;padding:0 12px;margin:4px;border-radius:14px;background:var(--accent2);color:#1a1326;font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+:root[data-world="candy"] .visual .num{color:#fff}
+.visual .lbl{display:block;font-size:14px;font-weight:900;color:var(--muted)}
+.visual .it{display:inline-block;margin:2px 8px;text-align:center;vertical-align:bottom}
+.visual pre{font-family:var(--display);font-size:30px;margin:0;display:inline-block;text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}
+.visual .grp{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:6px 10px;margin:4px;font-size:24px;max-width:46%;vertical-align:top}
+.passage{font-size:17px;text-align:left;line-height:1.6;font-weight:500}
+.cubes{display:inline-flex;gap:5px;align-items:flex-end;vertical-align:bottom;margin:0 6px}
+.rod{display:flex;flex-direction:column;gap:1px}
+.rod i,.unit{display:block;width:13px;height:13px;background:var(--accent);border:1px solid var(--fg);border-radius:2px}
+.units{display:grid;grid-template-columns:repeat(2,13px);gap:1px}
+.chart{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:210px;font-size:14px;font-weight:900}
+.chart .col{display:flex;flex-direction:column;align-items:center;gap:4px;width:52px}
+.chart .b{width:34px;background:var(--accent);border-radius:6px 6px 0 0}
+.chart .e{font-size:24px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{min-height:58px;padding:10px 16px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-weight:900;font-size:18px;text-align:left;display:flex;gap:12px;align-items:center;min-width:0}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent2);color:#1a1326;display:grid;place-items:center;font-family:var(--display);font-size:16px}
+:root[data-world="candy"] .opt .k{color:#fff}
+.opt .t{min-width:0;overflow-wrap:anywhere}
+.opt.ar .t{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New",serif;font-size:27px;direction:rtl;line-height:1.7;margin-left:auto}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;border:3px solid var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb b{font-family:var(--display);font-size:20px;font-weight:800}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bigstars{font-size:54px;letter-spacing:6px}
+.review{display:flex;flex-direction:column;gap:10px;text-align:left}
+.review div{border-left:5px solid var(--bad);padding:4px 12px;white-space:pre-line}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.modal .card{max-width:520px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+svg.shape{vertical-align:middle;margin:4px 8px}
+</style>
+
+<div class="wrap" id="app"></div>
+<div id="modal" class="modal" hidden></div>
+
+<script>
+"use strict";
+/* ============ ALAT BANTU ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const SAT=["nol","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas"];
+function terbilang(n){if(n<12)return SAT[n];if(n<20)return SAT[n-10]+" belas";const p=Math.floor(n/10),s=n%10;return SAT[p]+" puluh"+(s?" "+SAT[s]:"")}
+function numOpts(c,extra){let cand=shuffle(uniq([...(extra||[]),c+1,c-1,c+10,c-10,c+2,c-2,c+11,c-9].filter(x=>x>=0&&x!==c)));const ex=uniq((extra||[]).filter(x=>x>=0&&x!==c));cand=uniq([...ex,...cand]).slice(0,3);return [c,...cand].map(String)}
+const num=n=>`<span class="num">${n}</span>`;
+const dua=()=>{let a=R(21,98);while(a%10===0||a%11===0)a=R(21,98);return a};
+function lima(){const s=new Set();while(s.size<5)s.add(R(11,69));return [...s]}
+
+/* gambar bangun datar & bangun ruang */
+const C1="#ff8a3d",C2="#3db5ff",C3="#ffd21f",C4="#58d68d",C5="#c084fc";
+function datar(n,c,s){s=s||70;const st=`fill="${c||C1}" stroke="#222" stroke-width="2.5" stroke-linejoin="round"`;const m={
+ "segitiga":`<polygon points="35,6 66,62 4,62" ${st}/>`,"persegi":`<rect x="9" y="9" width="52" height="52" ${st}/>`,
+ "persegi panjang":`<rect x="3" y="18" width="64" height="34" ${st}/>`,"lingkaran":`<circle cx="35" cy="35" r="29" ${st}/>`,
+ "segi lima":`<polygon points="35,5 66,28 54,64 16,64 4,28" ${st}/>`,"segi enam":`<polygon points="19,7 51,7 67,35 51,63 19,63 3,35" ${st}/>`,
+ "oval":`<ellipse cx="35" cy="35" rx="32" ry="20" ${st}/>`};
+ return `<svg class="shape" width="${s}" height="${s}" viewBox="0 0 70 70" role="img" aria-label="bangun datar">${m[n]}</svg>`}
+function ruang(n){const a=`stroke="#222" stroke-width="2.5" stroke-linejoin="round"`;const m={
+ "kubus":`<polygon points="10,28 30,10 74,10 54,28" fill="#ffb37a" ${a}/><rect x="10" y="28" width="44" height="44" fill="${C1}" ${a}/><polygon points="54,28 74,10 74,54 54,72" fill="#d96a22" ${a}/>`,
+ "balok":`<polygon points="4,36 18,22 86,22 72,36" fill="#9bd8ff" ${a}/><rect x="4" y="36" width="68" height="30" fill="${C2}" ${a}/><polygon points="72,36 86,22 86,52 72,66" fill="#1f8fd6" ${a}/>`,
+ "tabung":`<path d="M22 20 V64 A23 9 0 0 0 68 64 V20" fill="${C4}" ${a}/><ellipse cx="45" cy="20" rx="23" ry="9" fill="#a8efc3" ${a}/>`,
+ "bola":`<circle cx="45" cy="42" r="32" fill="${C5}" ${a}/><path d="M13 42 A32 11 0 0 0 77 42" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="5 5"/>`,
+ "kerucut":`<path d="M45 8 L20 66 A25 9 0 0 0 70 66 Z" fill="${C3}" ${a}/><path d="M20 66 A25 9 0 0 1 70 66" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="5 5"/>`};
+ return `<svg class="shape" width="110" height="100" viewBox="0 0 90 82" role="img" aria-label="bangun ruang">${m[n]}</svg>`}
+function rambu(huruf){return `<svg class="shape" width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="rambu lalu lintas"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#e11" stroke-width="10"/><text x="50" y="68" text-anchor="middle" font-size="52" font-weight="900" font-family="Arial" fill="#111">${huruf}</text><line x1="20" y1="20" x2="80" y2="80" stroke="#e11" stroke-width="9"/></svg>`}
+function kubusHTML(n){const p=Math.floor(n/10),s=n%10;let h='<span class="cubes">';for(let i=0;i<p;i++)h+='<span class="rod">'+"<i></i>".repeat(10)+"</span>";if(s)h+='<span class="units">'+'<span class="unit"></span>'.repeat(s)+"</span>";return h+"</span>"}
+
+/* ============ BANK SOAL ============ */
+/* format: [soal, [jawaban benar, pengecoh...], penjelasan, gambar(html)] */
+const PP=[
+["Semboyan bangsa Indonesia adalah … .",["Bhinneka Tunggal Ika","Garuda Pancasila","Indonesia Raya","Merah Putih"],"Semboyan bangsa Indonesia tertulis pada pita yang dicengkeram burung Garuda."],
+["Semboyan Bhinneka Tunggal Ika memiliki arti berbeda-beda tetapi … .",["tetap satu jua","tidak bisa bersatu","saling menjauh","harus sama semua"],"Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu jua."],
+["Ketika bermain bersama teman yang memiliki kebiasaan dan budaya berbeda, kita tidak boleh saling mengejek karena kita harus menjaga … .",["kerukunan","permusuhan","kesombongan","perbedaan pendapat"],"Kita menjaga kerukunan dan persatuan."],
+["Setiap manusia memiliki ciri-ciri tubuh yang dapat dilihat secara langsung, seperti warna kulit, bentuk rambut, dan tinggi badan. Ciri-ciri tersebut disebut ciri … .",["fisik","nonfisik","sifat","hobi"],"Ciri fisik dapat dilihat langsung oleh mata."],
+["Ada teman yang memiliki sifat pemberani, sedangkan teman lainnya memiliki sifat pemalu. Perbedaan sifat tersebut termasuk ciri … .",["nonfisik","fisik","tubuh","wajah"],"Sifat, hobi, dan kemampuan termasuk ciri nonfisik."],
+["Meskipun memiliki warna kulit dan bentuk rambut yang berbeda, semua siswa di kelas tetap dapat belajar dan bermain bersama. Perbedaan fisik tidak boleh menjadi alasan untuk saling … .",["mengejek","menolong","menyapa","berbagi"],"Perbedaan bukan alasan untuk mengejek atau bermusuhan."],
+["Kita tidak boleh mengejek teman yang memiliki bentuk tubuh, warna kulit, atau rambut yang berbeda karena setiap manusia diciptakan dengan ciri-ciri yang … .",["berbeda-beda","sama semua","buruk","tidak penting"],"Allah menciptakan manusia berbeda-beda."],
+["Saat mengerjakan tugas kelompok, ada teman yang pemalu sehingga jarang menyampaikan pendapat. Sebagai teman yang baik, kamu sebaiknya mengajak dia untuk … .",["berani menyampaikan pendapat","diam saja","pindah kelompok","pulang lebih dulu"],"Teman yang baik memberi semangat."],
+["Di kelas terdapat teman yang memiliki kemampuan menggambar, bernyanyi, dan berolahraga yang berbeda-beda. Sikap kita terhadap kemampuan teman adalah … .",["menghargai","mengejek","iri hati","meremehkan"],"Setiap kemampuan teman perlu dihargai."],
+["Masyarakat Indonesia memiliki bahasa daerah yang berbeda-beda. Bahasa yang digunakan sebagai bahasa persatuan bangsa Indonesia adalah bahasa … .",["Indonesia","Jawa","Sunda","Inggris"],"Bahasa Indonesia adalah bahasa persatuan."],
+["Bahasa Jawa digunakan oleh sebagian besar masyarakat yang tinggal di daerah … .",["Jawa Tengah","Sumatra Barat","Jawa Barat","Sumatra Utara"],"Jawa Barat memakai bahasa Sunda, Sumatra Barat bahasa Minangkabau, Sumatra Utara bahasa Batak."],
+["Temanmu berbicara dengan bahasa daerah yang berbeda denganmu. Sikapmu sebaiknya … .",["menghargai bahasa daerahnya","menertawakannya","menirukan untuk mengejek","tidak mau berteman"],"Bahasa daerah adalah kekayaan bangsa."],
+["Di Indonesia, pemerintah mengakui adanya 6 agama yaitu Islam, Kristen, Katolik, Buddha, …, dan … .",["Hindu dan Konghucu","Hindu dan Jawa","Konghucu dan Sunda","Batak dan Hindu"],"Enam agama: Islam, Kristen, Katolik, Hindu, Buddha, Konghucu."],
+["Perhatikan gambar!\nGambar di atas merupakan tempat ibadah umat agama … .",["Islam","Kristen","Hindu","Buddha"],"Masjid adalah tempat ibadah umat Islam.","🕌<span class='lbl'>Masjid</span>"],
+["Perhatikan gambar!\nGambar di atas merupakan tempat ibadah umat agama … .",["Kristen","Islam","Hindu","Konghucu"],"Gereja adalah tempat ibadah umat Kristen dan Katolik.","⛪<span class='lbl'>Gereja</span>"],
+["Perhatikan gambar!\nGambar di atas merupakan tempat ibadah umat agama … .",["Hindu","Islam","Kristen","Buddha"],"Pura adalah tempat ibadah umat Hindu.","🛕<span class='lbl'>Pura</span>"],
+["Tempat ibadah umat Buddha disebut … .",["wihara","pura","kelenteng","gereja"],"Buddha: wihara. Hindu: pura. Konghucu: kelenteng."],
+["Kitab suci umat Kristen dan Katolik disebut … .",["Alkitab","Al-Qur'an","Weda","Tripitaka"],"Kristen dan Katolik: Alkitab (Injil)."],
+["Kitab suci umat Islam adalah … .",["Al-Qur'an","Alkitab","Weda","Tripitaka"],"Islam: Al-Qur'an."],
+["Kitab suci umat Hindu adalah … .",["Weda","Tripitaka","Alkitab","Al-Qur'an"],"Hindu: Weda. Buddha: Tripitaka."],
+["Hari besar umat Islam adalah … .",["Idulfitri","Natal","Nyepi","Waisak"],"Idulfitri dan Iduladha adalah hari besar umat Islam."],
+["Hari Raya Nyepi adalah hari besar umat agama … .",["Hindu","Buddha","Kristen","Konghucu"],"Nyepi: Hindu. Waisak: Buddha. Natal: Kristen dan Katolik. Imlek: Konghucu."],
+["Pada hari Minggu, temanmu yang beragama Kristen pergi ke gereja untuk beribadah. Kamu harus menghormati kegiatan ibadahnya dengan tidak … .",["mengganggu","menyapa","berteman","tersenyum"],"Toleransi berarti tidak mengganggu ibadah agama lain."],
+["Berikut ini yang termasuk sikap rukun dengan teman yang berbeda agama adalah … .",["bermain bersama tanpa membeda-bedakan","mengejek cara ibadahnya","memilih teman yang seagama saja","melarang teman beribadah"],"Kita tetap berteman baik dengan semua teman."],
+["Orang tua membuat aturan di rumah agar seluruh anggota keluarga dapat hidup dengan … .",["tertib","bebas sesukanya","malas","ribut"],"Tujuan aturan adalah agar hidup tertib dan teratur."],
+["Contoh sikap mematuhi aturan di rumah adalah … .",["merapikan tempat tidur setelah bangun","bermain sampai lupa waktu","menonton TV saat waktu belajar","tidur larut malam"],"Merapikan tempat tidur adalah aturan yang biasa ada di rumah."],
+["Ketika orang tua sedang memberikan nasihat, kita harus mendengarkan dengan sopan sebagai bentuk … kepada orang tua.",["hormat","marah","takut","bosan"],"Mendengarkan nasihat adalah bentuk hormat."],
+["Agar tubuh tidak mudah terserang penyakit, kita harus menjaga kebersihan badan dengan mandi secara … .",["teratur","jarang-jarang","seminggu sekali","kalau diingatkan saja"],"Mandi teratur dua kali sehari."],
+["Kamu melihat temanmu berbicara dengan nada keras kepada orang tuanya. Kamu sebaiknya mengingatkannya untuk berbicara dengan … .",["sopan","keras","kasar","berteriak"],"Berbicara kepada orang tua harus sopan dan lembut."],
+["Ketika seluruh anggota keluarga menaati aturan dan saling menghormati, suasana rumah akan terasa lebih … .",["nyaman","ribut","menakutkan","berantakan"],"Manfaat mematuhi aturan: rumah nyaman dan rukun."],
+["Setiap orang yang melanggar aturan akan mendapatkan … .",["sanksi","hadiah","pujian","piala"],"Akibat melanggar aturan adalah mendapat sanksi atau teguran."],
+["Tata tertib yang sudah dibuat dan ditempel di papan pengumuman sekolah termasuk bentuk aturan … .",["tertulis","tidak tertulis","kebiasaan","lisan"],"Aturan tertulis ditulis secara resmi."],
+["Aturan yang berlaku sehari-hari, tetapi tidak ditulis secara resmi dan biasanya dilakukan karena kebiasaan disebut aturan … .",["tidak tertulis","tertulis","lalu lintas","sekolah"],"Contohnya mengucap salam dan berpamitan."],
+["Berikut ini yang merupakan contoh aturan tertulis adalah … .",["tata tertib sekolah","mengucap salam saat masuk rumah","berpamitan sebelum pergi","mencium tangan orang tua"],"Tata tertib sekolah ditulis dan ditempel."],
+["Berikut ini yang merupakan contoh aturan tidak tertulis adalah … .",["berpamitan kepada orang tua sebelum berangkat","rambu lalu lintas","tata tertib sekolah","jadwal piket kelas yang ditempel"],"Berpamitan dilakukan karena kebiasaan baik."],
+["Sanksi pada aturan tertulis biasanya berlaku secara … .",["tegas","main-main","rahasia","sesuka hati"],"Sanksi aturan tertulis jelas dan tegas."],
+["Jika melanggar aturan lalu lintas, sanksi yang akan kita dapatkan adalah … .",["ditilang polisi","diberi hadiah","diberi pujian","dibiarkan saja"],"Pelanggar lalu lintas ditilang atau didenda."],
+["Adik lupa berpamitan saat berangkat sekolah. Sanksi untuk aturan tidak tertulis seperti itu biasanya berupa … .",["teguran atau nasihat","denda uang","ditilang polisi","dihukum penjara"],"Aturan tidak tertulis sanksinya teguran."],
+["Sekolah memiliki aturan tertulis bahwa setiap siswa harus menjaga kebersihan kelas. Ketika melihat sampah di lantai, tindakan yang sebaiknya dilakukan adalah … .",["memungut dan membuangnya ke tempat sampah","membiarkannya","menendangnya ke pojok","menyuruh teman saja"],"Kebersihan kelas adalah tanggung jawab bersama."],
+["Dika berambut keriting dan berkulit sawo matang. Rafa berambut lurus dan berkulit putih. Perbedaan Dika dan Rafa termasuk perbedaan ciri … .",["fisik","nonfisik","sifat","hobi"],"Rambut dan warna kulit adalah ciri fisik."],
+["Hasan suka bermain bola, sedangkan Ali suka menggambar. Perbedaan hobi Hasan dan Ali termasuk ciri … .",["nonfisik","fisik","tubuh","rambut"],"Hobi termasuk ciri nonfisik."],
+["Beni berasal dari Papua dan baru pindah ke kelasmu. Sikap yang tepat adalah … .",["mengajaknya berkenalan dan bermain","menjauhinya","menertawakan logat bicaranya","membiarkannya sendirian"],"Menghargai perbedaan berarti mau berteman dengan siapa saja."]
+];
+
+const BIN=[
+["Saat mendapat hadiah ulang tahun dari ayah, perasaan yang kita rasakan adalah … .",["senang","sedih","marah","takut"],"Mendapat hadiah membuat hati senang."],
+["Wajah cemberut, menangis, atau mengepalkan tangan biasanya menunjukkan perasaan … atau … .",["sedih atau marah","senang atau gembira","bangga atau senang","lucu atau gembira"],"Menangis: sedih. Mengepalkan tangan: marah."],
+["Perhatikan gambar!\nEkspresi perasaan anak pada gambar adalah … .",["sedih","senang","marah","terkejut"],"Menangis menunjukkan perasaan sedih.","😢"],
+["Perhatikan gambar!\nEkspresi perasaan anak pada gambar adalah … .",["senang","sedih","marah","takut"],"Tersenyum lebar menunjukkan perasaan senang.","😄"],
+["Perhatikan gambar!\nEkspresi perasaan anak pada gambar adalah … .",["marah","senang","sedih","mengantuk"],"Wajah merah dan alis turun menunjukkan marah.","😠"],
+["Perhatikan gambar!\nEkspresi perasaan anak pada gambar adalah … .",["takut","senang","marah","bangga"],"Wajah pucat dan mata terbelalak menunjukkan takut.","😨"],
+["Mainan kesayangan Dodi rusak. Ekspresi yang ditunjukkan Dodi adalah … .",["menangis","tertawa","tersenyum","bersorak"],"Dodi merasa sedih sehingga menangis."],
+["Huruf kapital (besar) dipakai pada … kalimat dan penulisan … .",["awal kalimat dan nama orang","akhir kalimat dan nama benda","tengah kalimat dan nama hewan","akhir kalimat dan kata kerja"],"Huruf kapital dipakai di awal kalimat, nama orang, dan nama tempat."],
+["bibi membeli sepatu di jakarta.\nKata yang seharusnya menggunakan huruf kapital adalah … dan … .",["Bibi dan Jakarta","Membeli dan Sepatu","Sepatu dan Jakarta","Bibi dan Sepatu"],"Awal kalimat (Bibi) dan nama kota (Jakarta)."],
+["Penulisan kalimat yang tepat adalah … .",["Ayah pergi ke Semarang.","ayah pergi ke Semarang.","Ayah pergi ke semarang.","ayah Pergi ke semarang."],"Huruf kapital di awal kalimat dan nama kota."],
+["Tanda baca yang diletakkan di akhir sebuah kalimat berita adalah tanda … .",["titik (.)","tanya (?)","seru (!)","koma (,)"],"Kalimat berita diakhiri tanda titik."],
+["Tanda baca yang dipakai di akhir kalimat pertanyaan adalah tanda … .",["tanya (?)","titik (.)","seru (!)","koma (,)"],"Kalimat tanya diakhiri tanda tanya."],
+["Tanda seru (!) dipakai pada kalimat … .",["perintah atau seruan","pertanyaan","berita","penjumlahan"],"Contoh: Tolong tutup pintu itu!"],
+["Ibu membeli apel, jeruk, dan mangga.\nTanda koma (,) pada kalimat itu berfungsi untuk … .",["memisahkan benda yang disebutkan","mengakhiri kalimat","bertanya","menyuruh"],"Tanda koma memisahkan rincian."],
+["“… alamat rumahmu?”\nKata tanya yang tepat untuk melengkapi kalimat tersebut adalah … .",["Di mana","Siapa","Kapan","Berapa"],"Di mana menanyakan tempat."],
+["“… nama gurumu?”\nKata tanya yang tepat adalah … .",["Siapa","Kapan","Di mana","Mengapa"],"Siapa menanyakan orang."],
+["“… kamu berangkat ke sekolah?” “Pukul enam pagi.”\nKata tanya yang tepat adalah … .",["Kapan","Siapa","Di mana","Apa"],"Kapan menanyakan waktu."],
+["Kalimat yang penggunaan tanda bacanya tepat adalah … .",["Wah, indah sekali pemandangannya!","Siapa namamu.","Aku pergi ke sekolah?","Tolong ambilkan buku itu?"],"Kalimat seruan diakhiri tanda seru."],
+["Ayah membaca koran.\nSubjek pada kalimat tersebut adalah … .",["Ayah","membaca","koran","membaca koran"],"Subjek adalah pelaku: Ayah."],
+["Ibu memasak sayur.\nPredikat pada kalimat tersebut adalah … .",["memasak","Ibu","sayur","Ibu memasak"],"Predikat adalah kata kerja: memasak."],
+["Adik minum susu.\nObjek pada kalimat tersebut adalah … .",["susu","Adik","minum","Adik minum"],"Objek adalah yang dikenai pekerjaan: susu."],
+["Kalimat yang mempunyai unsur subjek, predikat, dan objek (S-P-O) adalah … .",["Kakak menyiram bunga.","Adik tidur.","Burung terbang.","Ayah duduk."],"Kakak (S) menyiram (P) bunga (O)."],
+["Terlalu lama menatap layar gawai (HP atau televisi) dapat membuat mata terasa … .",["lelah","segar","sehat","kuat"],"Mata perlu diistirahatkan."],
+["Kegiatan yang menjaga kesehatan mata adalah … .",["membaca di tempat yang terang","membaca sambil tiduran","menonton TV dari jarak dekat","bermain HP di tempat gelap"],"Membaca di tempat terang dengan jarak cukup."],
+["Makanan yang mengandung vitamin A dan baik untuk kesehatan mata adalah … .",["wortel","permen","kerupuk","es krim"],"Wortel kaya vitamin A."],
+["Sebelum makan, sebaiknya kita mencuci tangan menggunakan air bersih dan … .",["sabun","pasir","minyak","tisu saja"],"Sabun membersihkan kuman."],
+["Kegiatan yang dilakukan sebelum makan adalah … .",["mencuci tangan dan berdoa","menggosok gigi","langsung tidur","berlari-lari"],"Sebelum makan: cuci tangan lalu berdoa."],
+["Kegiatan yang sebaiknya dilakukan sesudah makan adalah … .",["berdoa dan membereskan alat makan","langsung tidur","berlari kencang","mandi air dingin"],"Sesudah makan berdoa dan merapikan piring."],
+["Agar tubuh tetap sehat dan kuat setiap hari, kita harus makan makanan yang … .",["bergizi","manis saja","pedas","mahal"],"Makanan bergizi: nasi, lauk, sayur, buah."],
+["Perhatikan gambar!\nGambar di atas menunjukkan kegiatan menjaga kesehatan … .",["gigi","mata","telinga","rambut"],"Menggosok gigi menjaga kesehatan gigi.","🪥🦷"],
+["Olahraga teratur membuat tubuh menjadi tidak mudah … .",["sakit","sehat","kuat","segar"],"Olahraga membuat badan bugar."],
+["Olahraga yang dilakukan di dalam air adalah … .",["berenang","bersepeda","senam","lari"],"Berenang dilakukan di kolam renang."],
+["Sikat gigi sebaiknya dilakukan minimal … kali sehari.",["2","1","5","10"],"Pagi sesudah sarapan dan malam sebelum tidur."],
+["Orang yang bertugas memeriksa dan mengobati orang sakit adalah … .",["dokter","guru","polisi","petani"],"Dokter memeriksa dan mengobati pasien."],
+["Tugas seorang perawat adalah … .",["merawat pasien dan membantu dokter","mengajar di kelas","mengatur lalu lintas","menanam padi"],"Perawat merawat pasien."],
+["Profesi yang bertugas memeriksa dan merawat gigi adalah … .",["dokter gigi","apoteker","perawat","bidan"],"Apoteker menyiapkan obat, bidan membantu persalinan."],
+["Tempat penyeberangan jalan yang aman bagi pejalan kaki adalah … .",["zebra cross","tengah jalan","tikungan","pinggir sungai"],"Zebra cross atau jembatan penyeberangan."],
+["Lampu lalu lintas berwarna merah memiliki arti … .",["berhenti","jalan terus","hati-hati","boleh ngebut"],"Merah: berhenti. Kuning: hati-hati. Hijau: jalan."],
+["Lampu lalu lintas berwarna hijau memiliki arti … .",["jalan","berhenti","hati-hati","putar balik"],"Hijau berarti boleh jalan."],
+["Perhatikan gambar!\nArti dari rambu di atas adalah … .",["dilarang parkir","tempat parkir","dilarang berhenti","dilarang masuk"],"Huruf P dicoret: dilarang parkir.",rambu("P")],
+["Perhatikan gambar!\nArti dari rambu di atas adalah … .",["dilarang berhenti","dilarang parkir","boleh berhenti","sekolah"],"Huruf S dicoret: dilarang berhenti (stop).",rambu("S")],
+["Perhatikan gambar!\nArti dari rambu di atas adalah … .",["dilarang masuk","boleh masuk","tempat parkir","hati-hati"],"Lingkaran merah dengan garis putih: dilarang masuk.","⛔"],
+["Bagian tubuh yang harus dilindungi dengan helm saat mengendarai sepeda motor adalah … .",["kepala","tangan","kaki","perut"],"Helm melindungi kepala."],
+["Alat pelindung diri yang dipakai saat naik mobil adalah … .",["sabuk pengaman","helm","sarung tangan","jas hujan"],"Sabuk pengaman dipakai di mobil."],
+["Langkah menyeberang jalan dengan 4T adalah Tunggu sejenak, Tengok kanan, Tengok kiri, dan … .",["Tengok kanan lagi","Terus berlari","Tutup mata","Teriak"],"4T: Tunggu sejenak, Tengok kanan, Tengok kiri, Tengok kanan lagi."],
+["Perhatikan gambar!\nTempat umum di atas namanya adalah … .",["rumah sakit","sekolah","pasar","stasiun"],"Rumah sakit adalah tempat berobat.","🏥"],
+["Tempat umum untuk meminjam dan membaca buku adalah … .",["perpustakaan","pasar","terminal","apotek"],"Di perpustakaan kita harus tenang."],
+["Tempat umum untuk membeli obat adalah … .",["apotek","perpustakaan","stasiun","lapangan"],"Apotek menjual obat."],
+["Saat bermain di tempat yang tinggi atau licin, sikap kita harus … .",["berhati-hati","berlari-lari","mendorong teman","melompat-lompat"],"Berhati-hati agar tidak jatuh."],
+["Ibu menyimpan buku didalam rak.\nPenulisan kata didalam yang tepat adalah … .",["di dalam","didalam","di-dalam","Didalam"],"di sebagai kata depan (menunjukkan tempat) ditulis terpisah."],
+["Penulisan di- yang tepat terdapat pada kalimat … .",["Roti itu dimakan adik.","Roti itu di makan adik.","Adik bermain dirumah.","Buku ada diatas meja."],"di- awalan kata kerja disambung: dimakan. Kata depan dipisah: di rumah, di atas."],
+["Penulisan yang tepat adalah … .",["Ayah bekerja di kantor.","Ayah bekerja dikantor.","Baju itu di cuci ibu.","Bola di tendang Adi."],"di kantor (tempat) dipisah; dicuci dan ditendang disambung."],
+["Informasi yang dapat dibuktikan kebenarannya disebut … .",["fakta","opini","dongeng","pantun"],"Fakta benar-benar terjadi dan dapat dibuktikan."],
+["Pendapat atau perasaan pribadi seseorang yang belum tentu benar disebut … .",["opini","fakta","berita","data"],"Opini adalah pendapat."],
+["Kalimat berikut yang merupakan fakta adalah … .",["Satu minggu ada tujuh hari.","Bakso adalah makanan paling enak.","Warna biru paling indah.","Matematika itu sulit."],"Tujuh hari dalam seminggu dapat dibuktikan."],
+["Kalimat berikut yang merupakan opini adalah … .",["Kucing adalah hewan paling lucu.","Kucing berkaki empat.","Matahari terbit di timur.","Ikan hidup di air."],"Paling lucu adalah pendapat."],
+["Adik memakan roti.\nKalimat pasif dari kalimat tersebut adalah … .",["Roti dimakan adik.","Adik dimakan roti.","Roti memakan adik.","Adik makan roti."],"Kalimat pasif memakai awalan di-: dimakan."],
+["Bola ditendang Rudi.\nKalimat aktif dari kalimat tersebut adalah … .",["Rudi menendang bola.","Bola menendang Rudi.","Rudi ditendang bola.","Bola tendang Rudi."],"Kalimat aktif memakai awalan me-: menendang."],
+()=>grafik(0),()=>grafik(1),()=>grafik(2),()=>grafik(3)
+];
+function grafik(t){
+  const buah=shuffle([["🍎","apel"],["🍌","pisang"],["🍊","jeruk"],["🍇","anggur"],["🍉","semangka"],["🥭","mangga"]]).slice(0,4);
+  const nilai=shuffle([2,3,4,5,6,7,8,9]).slice(0,4);
+  const v=`<div class="lbl">DATA BUAH KESUKAAN SISWA KELAS 2A</div><div class="chart">`+buah.map((b,i)=>`<div class="col"><span>${nilai[i]}</span><div class="b" style="height:${nilai[i]*16}px"></div><span class="e">${b[0]}</span><span>${b[1]}</span></div>`).join("")+`</div>`;
+  const names=buah.map(b=>b[1]);const imax=nilai.indexOf(Math.max(...nilai)),imin=nilai.indexOf(Math.min(...nilai));
+  const others=i=>names.filter((_,j)=>j!==i);
+  if(t===0)return["Perhatikan grafik!\nBuah yang paling sedikit disukai anak-anak kelas 2A adalah … .",[names[imin],...others(imin)],"Cari batang yang paling pendek.",v];
+  if(t===1)return["Perhatikan grafik!\nBuah yang paling banyak disukai anak-anak kelas 2A adalah … .",[names[imax],...others(imax)],"Cari batang yang paling tinggi.",v];
+  const i=R(0,3);
+  if(t===2)return[`Perhatikan grafik!\nJumlah anak yang menyukai buah ${names[i]} adalah … .`,numOpts(nilai[i],nilai.filter(x=>x!==nilai[i])).map(x=>x+" anak"),"Baca angka di atas batang.",v];
+  return[`Perhatikan grafik!\nBuah yang disukai oleh ${nilai[i]} anak kelas 2A adalah buah … .`,[names[i],...others(i)],"Cari batang dengan angka tersebut.",v];
+}
+
+const FIK=[
+["Azan menurut bahasa artinya … .",["pemberitahuan atau seruan","doa","mendirikan","bersuci"],"Azan adalah pemberitahuan bahwa waktu salat telah tiba."],
+["Orang yang mengumandangkan azan disebut … .",["muazin","imam","makmum","khatib"],"Muazin adalah orang yang azan."],
+["Sahabat Nabi yang pertama kali mengumandangkan azan adalah … .",["Bilal bin Rabah","Abu Bakar","Umar bin Khattab","Ali bin Abi Thalib"],"Bilal bin Rabah adalah muazin pertama."],
+["Sikap kita ketika mendengar azan adalah … .",["diam, mendengarkan, dan menjawab azan","tetap bermain","berbicara keras","menyalakan TV"],"Kita mendengarkan dan menjawab azan."],
+["Azan dikumandangkan dengan suara yang … .",["keras dan merdu","pelan","berbisik","cepat-cepat"],"Azan dikumandangkan dengan suara lantang dan merdu agar terdengar."],
+["Di awal azan, lafal Allahu Akbar diucapkan sebanyak … kali.",["4","2","3","1"],"Allahu Akbar di awal azan diucapkan 4 kali."],
+["Seluruhnya, lafal Allahu Akbar dalam azan diucapkan sebanyak … kali.",["6","4","2","8"],"4 kali di awal dan 2 kali menjelang akhir azan."],
+["Jawaban ketika mendengar lafal azan “Hayya ‘alas-salah” adalah … .",["La haula wa la quwwata illa billah","Allahu Akbar","Hayya ‘alas-salah","Alhamdulillah"],"Untuk Hayya ‘alas-salah dan Hayya ‘alal-falah kita menjawab La haula wa la quwwata illa billah."],
+["Lafal azan yang pertama kali diucapkan adalah … .",["Allahu Akbar","La ilaha illallah","Hayya ‘alas-salah","Asyhadu alla ilaha illallah"],"Azan diawali Allahu Akbar."],
+["Jawaban ketika mendengar lafal azan “Allahu Akbar” adalah … .",["Allahu Akbar","La haula wa la quwwata illa billah","Aamiin","Subhanallah"],"Kita menjawab sama seperti yang diucapkan muazin."],
+["Iqamah dikumandangkan sebagai tanda bahwa … .",["salat akan segera dimulai","waktu salat sudah habis","salat sudah selesai","waktu makan tiba"],"Iqamah menandakan salat berjamaah segera didirikan."],
+["Suara ketika mengumandangkan iqamah adalah … .",["lebih pelan dan lebih cepat daripada azan","lebih keras daripada azan","sangat lambat","berbisik"],"Iqamah diucapkan lebih cepat dan lebih rendah daripada azan."],
+["Azan dikumandangkan ketika … .",["waktu salat telah tiba","salat sudah selesai","sedang makan","akan tidur"],"Azan menandakan masuknya waktu salat."],
+["Keutamaan orang yang mengumandangkan azan adalah … .",["mendapat pahala dan ampunan dari Allah","mendapat uang","menjadi terkenal","boleh tidak salat"],"Muazin mendapat pahala dan ampunan Allah."],
+["Hal yang dikumandangkan sebelum salat berjamaah adalah … .",["azan dan iqamah","salam","doa makan","takbir keliling"],"Azan dahulu, lalu iqamah."],
+["Setelah berdiri tegak dan berniat, gerakan mengangkat kedua tangan sambil mengucapkan Allahu Akbar di awal salat disebut … .",["takbiratulihram","rukuk","iktidal","sujud"],"Takbiratulihram adalah takbir pembuka salat."],
+["Gerakan salat membungkukkan badan dengan kedua tangan memegang lutut disebut … .",["rukuk","sujud","iktidal","tahiyat"],"Rukuk: badan membungkuk, tangan di lutut."],
+["Gerakan bangun dari rukuk dan berdiri tegak kembali disebut … .",["iktidal","sujud","salam","takbir"],"Iktidal dilakukan sesudah rukuk."],
+["Bacaan ketika sujud adalah … .",["Subhana rabbiyal a‘la wa bihamdih","Subhana rabbiyal ‘azimi wa bihamdih","Sami‘allahu liman hamidah","Rabbighfirli warhamni"],"Sujud: Subhana rabbiyal a‘la wa bihamdih. Rukuk: Subhana rabbiyal ‘azimi wa bihamdih."],
+["Anggota badan yang harus menyentuh tempat salat saat sujud adalah dahi, kedua telapak tangan, kedua lutut, dan … .",["ujung jari kedua kaki","kedua siku","perut","punggung"],"Ada tujuh anggota sujud."],
+["Allahu akbar kabira wal hamdu lillahi kasira …\nLanjutan doa iftitah tersebut adalah … .",["wa subhanallahi bukratan wa asila","inni wajjahtu wajhiya","Alhamdulillahi rabbil ‘alamin","la syarika lahu"],"… wa subhanallahi bukratan wa asila."],
+["At-tahiyyatul mubarakatus …\nLanjutan bacaan tahiyat tersebut adalah … .",["salawatut tayyibatu lillah","assalamu ‘alaika ayyuhan nabiyyu","asyhadu alla ilaha illallah","Allahumma salli ‘ala Muhammad"],"At-tahiyyatul mubarakatus salawatut tayyibatu lillah."],
+["Hukum melaksanakan salat fardu bagi setiap muslim adalah … .",["wajib","sunah","mubah","makruh"],"Salat fardu wajib dikerjakan."],
+["Salat menurut bahasa artinya … .",["doa","puasa","sedekah","bersuci"],"Salat secara bahasa berarti doa."],
+["Tanda balig bagi anak laki-laki salah satunya adalah telah berusia … tahun.",["15","5","7","9"],"Laki-laki balig jika mimpi basah atau berusia 15 tahun."],
+["Aurat perempuan ketika salat adalah seluruh tubuh kecuali … .",["wajah dan telapak tangan","rambut dan kaki","lengan","leher"],"Aurat laki-laki: antara pusar dan lutut."],
+["Berikut ini yang membatalkan salat adalah … .",["berbicara dengan sengaja","membaca Al-Fatihah","rukuk","mengucap takbir"],"Berbicara, makan, minum, tertawa, dan berhadas membatalkan salat."],
+["Dua hal yang membatalkan salat adalah … .",["makan dan minum","rukuk dan sujud","takbir dan salam","berdiri dan duduk"],"Makan dan minum saat salat membatalkan salat."],
+["Salat fardu dalam sehari semalam ada … waktu.",["5","3","4","7"],"Subuh, Zuhur, Asar, Magrib, Isya."],
+["Jumlah seluruh rakaat salat fardu dalam sehari semalam adalah … rakaat.",["17","15","20","12"],"2 + 4 + 4 + 3 + 4 = 17 rakaat."],
+["Urutan salat fardu dimulai dari waktu pagi hari adalah … .",["Subuh, Zuhur, Asar, Magrib, Isya","Zuhur, Asar, Subuh, Isya, Magrib","Isya, Magrib, Asar, Zuhur, Subuh","Subuh, Asar, Zuhur, Isya, Magrib"],"Subuh, Zuhur, Asar, Magrib, Isya."],
+["Salat Magrib dikerjakan ketika matahari terbenam dan berjumlah … rakaat.",["3","2","4","5"],"Magrib 3 rakaat."],
+["Jumlah rakaat salat Subuh, Zuhur, dan Asar berturut-turut adalah … .",["2, 4, dan 4","4, 4, dan 2","2, 3, dan 4","3, 4, dan 4"],"Subuh 2, Zuhur 4, Asar 4."],
+["Jumlah rakaat salat Subuh dan Zuhur jika dijumlahkan adalah … rakaat.",["6","4","8","7"],"2 + 4 = 6 rakaat."],
+["Salat Subuh dikerjakan pada waktu … .",["terbit fajar sampai sebelum matahari terbit","siang hari","sore hari","matahari terbenam"],"Subuh dikerjakan pagi hari sebelum matahari terbit."],
+["Duduk tawaruk adalah duduk pada saat … .",["tahiyat akhir","tahiyat awal","di antara dua sujud","sebelum takbir"],"Tawaruk: duduk tahiyat akhir. Iftirasy: duduk tahiyat awal dan di antara dua sujud."],
+["Bacaan yang pertama kali diucapkan ketika salat adalah … .",["Allahu Akbar","Assalamu‘alaikum warahmatullah","Subhanallah","Aamiin"],"Salat dimulai dengan takbir."],
+["Bacaan yang terakhir dibaca ketika salat adalah … .",["salam","takbir","Al-Fatihah","doa iftitah"],"Salat diakhiri salam: Assalamu‘alaikum warahmatullah."],
+["Gerakan salam dalam salat adalah … .",["menoleh ke kanan lalu ke kiri","menunduk","mengangkat tangan","membungkuk"],"Salam: menoleh ke kanan dan ke kiri sambil mengucap salam."]
+];
+
+const QH=[
+["Huruf yang digunakan untuk menulis Al-Qur'an adalah huruf … .",["hijaiah","latin","jawa","kapital"],"Al-Qur'an ditulis dengan huruf hijaiah (huruf Arab)."],
+["Huruf hijaiah ditulis dari arah … .",["kanan ke kiri","kiri ke kanan","atas ke bawah","bawah ke atas"],"Tulisan Arab dimulai dari kanan."],
+["Jumlah huruf hijaiah ada … .",["28","5","10","17"],"Dari alif sampai ya ada 28 huruf (ada buku yang menghitung 29 atau 30 dengan hamzah dan lam alif; ikuti penjelasan guru)."],
+["Huruf hijaiah yang pertama adalah … .",["ا","ب","ي","ت"],"Huruf pertama adalah alif."],
+["Huruf hijaiah di bawah ini dibaca “jim” adalah … .",["ج","ح","خ","ع"],"ج = jim, ح = ha, خ = kha, ع = ‘ain."],
+["Huruf ب dibaca … .",["ba","ta","sa","nun"],"ب = ba (satu titik di bawah)."],
+["Cara menulis huruf hijaiah secara bersambung adalah … .",["menggabungkan huruf dengan huruf lain sehingga bentuknya berubah","menulis huruf satu per satu berjauhan","menulis dari kiri ke kanan","menulis dengan huruf latin"],"Bentuk huruf berubah di awal, tengah, dan akhir."],
+["Huruf hijaiah yang dapat disambung dengan huruf sebelum dan sesudahnya adalah … .",["ب","ا","د","و"],"Alif, dal, zal, ra, zai, dan wau tidak dapat disambung dengan huruf sesudahnya."],
+["Huruf ba (ب) dan alif (ا) jika disambung menjadi … .",["بَا","اَب","بَ ا","تَا"],"Ba di depan disambung dengan alif: بَا."],
+["Tulisan “sajada” dengan huruf hijaiah yang benar adalah … .",["سَجَدَ","جَسَدَ","سَدَجَ","شَجَرَ"],"Sin, jim, dal: سَجَدَ."],
+["Huruf ya (ي), ba (ب), dan ta (ت) jika disambung menjadi … .",["يبت","تبي","بيت","ي ب ت"],"Ya di awal, ba di tengah, ta di akhir: يبت."],
+["Gunnah adalah bacaan yang dibaca dengan … .",["mendengung","pendek","memantul","samar-samar"],"Gunnah dibaca dengan suara dengung dari hidung."],
+["Gunnah menurut bahasa artinya … .",["dengung","panjang","jelas","berhenti"],"Gunnah berarti dengung."],
+["Cara membaca bacaan gunnah adalah … .",["didengungkan dan ditahan","dibaca cepat","dibaca pendek tanpa dengung","dipantulkan"],"Dengung ditahan kira-kira dua harakat."],
+["Bacaan gunnah terjadi pada huruf nun dan mim yang bertanda … .",["tasydid","sukun","fathah","kasrah"],"Nun tasydid (نّ) dan mim tasydid (مّ)."],
+["Contoh bacaan gunnah adalah … .",["إِنَّ","قُلْ","هُوَ","لَمْ"],"إِنَّ ada nun bertasydid."],
+["Al-Fil artinya … .",["gajah","burung","unta","semut"],"Surah Al-Fil menceritakan pasukan bergajah."],
+["Surah Al-Fil terdiri atas … ayat.",["5","3","8","9"],"Al-Fil ada 5 ayat."],
+["Surah Al-Fil diturunkan di Makkah sehingga termasuk golongan surah … .",["Makkiyah","Madaniyah","Arabiyah","Fatihah"],"Surah yang turun di Makkah disebut Makkiyah."],
+["Pasukan yang ingin menghancurkan Ka‘bah datang dengan menunggang hewan … .",["gajah","kuda","unta","sapi"],"Mereka disebut pasukan bergajah."],
+["Raja yang memimpin pasukan bergajah bernama … .",["Abrahah","Firaun","Namrud","Jalut"],"Raja Abrahah dari Yaman."],
+["Allah mengirim burung … untuk melempari pasukan bergajah.",["ababil","hud-hud","merpati","gagak"],"Burung ababil datang berbondong-bondong."],
+["Burung ababil melempari pasukan bergajah dengan … .",["batu dari tanah yang terbakar","anak panah","air panas","kayu"],"Batu sijjil, yaitu batu dari tanah liat yang dibakar."],
+["Ayat keempat Surah Al-Fil adalah … .",["تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ","اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ","وَّاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيْلَ","فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُوْلٍ"],"Ayat 4: Tarmihim bihijaratim min sijjil."],
+["Al-Humazah artinya … .",["pengumpat","gajah","masa","bermegah-megahan"],"Humazah: orang yang suka mengumpat dan mencela."],
+["Surah Al-Humazah terdiri atas … ayat.",["9","5","3","8"],"Al-Humazah ada 9 ayat."],
+["Surah Al-Humazah adalah surah ke-… dalam Al-Qur'an.",["104","103","105","102"],"At-Takasur 102, Al-‘Asr 103, Al-Humazah 104, Al-Fil 105."],
+["Surah Al-Humazah diturunkan di kota … .",["Makkah","Madinah","Mesir","Yaman"],"Al-Humazah termasuk surah Makkiyah."],
+["Neraka tempat para pengumpat dan pencela disebut neraka … .",["Hutamah","Jahanam","Saqar","Hawiyah"],"Disebut dalam Surah Al-Humazah ayat 4 dan 5."],
+["Al-‘Asr artinya … .",["masa atau waktu","gajah","pengumpat","pertolongan"],"Al-‘Asr berarti masa (waktu)."],
+["Surah Al-‘Asr terdiri atas … ayat.",["3","5","8","9"],"Al-‘Asr ada 3 ayat."],
+["Menurut Surah Al-‘Asr, orang yang menyia-nyiakan waktu termasuk orang yang … .",["merugi","beruntung","pintar","kaya"],"Sungguh, manusia berada dalam kerugian."],
+["Orang yang tidak merugi menurut Surah Al-‘Asr adalah orang yang beriman, beramal saleh, dan saling menasihati dalam kebenaran dan … .",["kesabaran","kekayaan","permainan","kemalasan"],"Saling menasihati untuk kebenaran dan kesabaran."],
+["At-Takasur artinya … .",["bermegah-megahan","masa","gajah","pengumpat"],"Takasur: bermegah-megahan."],
+["Surah At-Takasur terdiri atas … ayat.",["8","3","5","9"],"At-Takasur ada 8 ayat."],
+["اَلْهٰىكُمُ التَّكَاثُرُ …\nLanjutan ayat tersebut adalah … .",["حَتّٰى زُرْتُمُ الْمَقَابِرَ","كَلَّا سَوْفَ تَعْلَمُوْنَ","وَالْعَصْرِ","لَتَرَوُنَّ الْجَحِيْمَ"],"Ayat 2: Hatta zurtumul maqabir."],
+["Kandungan Surah At-Takasur adalah larangan … .",["bermegah-megahan hingga lalai kepada Allah","membaca Al-Qur'an","bersedekah","menuntut ilmu"],"Bermegah-megahan melalaikan manusia sampai masuk kubur."],
+["Bunyi hadis tentang keutamaan mempelajari dan mengajarkan Al-Qur'an adalah … .",["Khairukum man ta‘allamal qur'ana wa ‘allamahu","An-nazafatu minal iman","Innamal a‘malu bin niyyat","Talabul ‘ilmi faridatun"],"Khairukum man ta‘allamal qur'ana wa ‘allamahu (HR. Bukhari)."],
+["Isi hadis “Khairukum man ta‘allamal qur'ana wa ‘allamahu” adalah sebaik-baik kalian adalah orang yang … .",["mempelajari Al-Qur'an dan mengajarkannya","banyak hartanya","paling kuat badannya","paling banyak temannya"],"Orang terbaik adalah yang belajar dan mengajarkan Al-Qur'an."],
+["Contoh perilaku yang mengamalkan hadis tentang keutamaan mempelajari dan mengajarkan Al-Qur'an adalah … .",["rajin mengaji dan mengajari adik membaca Al-Qur'an","bermain saat waktu mengaji","menyimpan Al-Qur'an tanpa pernah dibaca","mengejek teman yang belum lancar mengaji"],"Kita belajar mengaji lalu mengajarkannya."]
+];
+
+const AA=[
+["Kalimat tayyibah artinya kalimat yang … .",["baik","panjang","sulit","lucu"],"Tayyibah berarti baik."],
+["Bunyi kalimat ta‘awuz adalah … .",["A‘uzu billahi minasy-syaitanir-rajim","Bismillahir-rahmanir-rahim","Alhamdulillah","Astagfirullahal-‘azim"],"Ta‘awuz: A‘uzu billahi minasy-syaitanir-rajim."],
+["Arti kalimat ta‘awuz adalah … .",["Aku berlindung kepada Allah dari setan yang terkutuk","Dengan nama Allah Yang Maha Pengasih","Segala puji bagi Allah","Aku memohon ampun kepada Allah"],"Ta‘awuz adalah kalimat memohon perlindungan."],
+["Kalimat ta‘awuz dibaca ketika … .",["akan membaca Al-Qur'an","selesai makan","mendapat hadiah","bersin"],"Ta‘awuz juga dibaca saat marah atau merasa takut."],
+["Tujuan membaca kalimat ta‘awuz adalah … .",["memohon perlindungan Allah dari godaan setan","agar dipuji teman","agar cepat kenyang","agar cepat tidur"],"Kita berlindung kepada Allah dari godaan setan."],
+["Asmaulhusna artinya … .",["nama-nama Allah yang baik","nama-nama nabi","nama-nama malaikat","nama-nama surah"],"Asmaulhusna: nama-nama Allah yang baik dan indah."],
+["Jumlah asmaulhusna ada … .",["99","25","10","5"],"Asmaulhusna berjumlah 99."],
+["Al-Hafiz artinya Allah Maha … .",["Memelihara","Melindungi","Pemberi","Mendengar"],"Al-Hafiz: Yang Maha Memelihara atau Menjaga."],
+["Al-Waliy artinya Allah Maha … .",["Melindungi","Memelihara","Melihat","Besar"],"Al-Waliy: Yang Maha Melindungi."],
+["Sikap meneladani asmaulhusna Al-Hafiz adalah … .",["merawat tanaman dan menjaga barang milik sendiri","merusak mainan","mencoret-coret meja","membuang sampah sembarangan"],"Kita ikut memelihara dan menjaga."],
+["Sikap meneladani asmaulhusna Al-Waliy adalah … .",["melindungi dan menolong teman yang diganggu","mengganggu adik","membiarkan teman terjatuh","menakut-nakuti teman"],"Kita melindungi yang lemah."],
+["Berterima kasih atas nikmat dan kebaikan yang diterima disebut … .",["syukur","sabar","sombong","kikir"],"Berterima kasih kepada Allah disebut bersyukur."],
+["Ucapan ketika berterima kasih kepada Allah adalah … .",["Alhamdulillah","Astagfirullah","Innalillahi","A‘uzubillah"],"Alhamdulillah: segala puji bagi Allah."],
+["Cara berterima kasih kepada teman yang telah menolong adalah … .",["mengucapkan terima kasih dan membalas kebaikannya","diam saja","pergi begitu saja","mengejeknya"],"Ucapkan terima kasih atau jazakallahu khairan."],
+["Balasan Allah bagi orang yang bersyukur adalah … .",["nikmatnya akan ditambah","nikmatnya dikurangi","mendapat azab","dijauhi teman"],"Jika kamu bersyukur, pasti Allah menambah nikmat-Nya."],
+["Salah satu bentuk nikmat jasmani adalah … .",["tubuh yang sehat","iman","ilmu","rasa tenang"],"Nikmat jasmani berkaitan dengan badan."],
+["Cara mensyukuri nikmat rohani seperti akal dan iman adalah … .",["rajin belajar dan beribadah","bermalas-malasan","banyak tidur","suka mengeluh"],"Akal dipakai belajar, iman dijaga dengan ibadah."],
+["Nikmat rezeki adalah pemberian Allah berupa … .",["makanan, pakaian, dan harta","tangan dan kaki","mata dan telinga","iman dan akal"],"Rezeki: makanan, minuman, pakaian, uang."],
+["Cara bersyukur terhadap nikmat jasmani adalah … .",["menjaga kesehatan dan menggunakan tubuh untuk kebaikan","makan sembarangan","malas mandi","begadang setiap malam"],"Tubuh dijaga dan dipakai untuk hal baik."],
+["Rendah hati adalah sikap … .",["tidak sombong","suka pamer","mau menang sendiri","suka marah"],"Rendah hati berarti tidak menyombongkan diri."],
+["Sikap rendah hati dalam Islam disebut … .",["tawaduk","takabur","riya","hasad"],"Tawaduk: rendah hati. Takabur: sombong."],
+["Contoh sikap rendah hati adalah … .",["tidak pamer ketika mendapat nilai bagus","mengejek teman yang nilainya rendah","memamerkan mainan baru","merasa paling pintar"],"Orang rendah hati tidak suka pamer."],
+["Adab ketika bersin adalah menutup mulut dan mengucapkan … .",["Alhamdulillah","Astagfirullah","Subhanallah","Bismillah"],"Orang yang bersin mengucap Alhamdulillah."],
+["Jika mendengar orang bersin mengucap Alhamdulillah, kita menjawab … .",["Yarhamukallah","Aamiin","Yahdikumullah","Wa‘alaikumussalam"],"Yarhamukallah: semoga Allah merahmatimu."],
+["Adab ketika menguap adalah … .",["menutup mulut dengan tangan","membuka mulut lebar-lebar","bersuara keras","menghadap wajah teman"],"Menguap ditahan semampunya dan mulut ditutup."],
+["Nilai yang diajarkan dalam adab bersin dan menguap adalah … .",["sopan santun dan menghargai orang lain","keberanian","kekuatan","kekayaan"],"Kita menjaga kesopanan dan tidak mengganggu orang lain."],
+["Akhlak tercela adalah perilaku yang … .",["buruk dan harus dijauhi","baik dan harus ditiru","disukai Allah","membuat masuk surga"],"Akhlak tercela dibenci Allah."],
+["Egois adalah sikap … .",["mementingkan diri sendiri","suka menolong","suka berbagi","rendah hati"],"Orang egois hanya memikirkan dirinya."],
+["Contoh sikap egois adalah … .",["tidak mau bergantian memakai ayunan","meminjamkan pensil kepada teman","berbagi bekal","menolong teman yang jatuh"],"Mau menang sendiri adalah sikap egois."],
+["Dampak negatif dari sikap egois adalah … .",["dijauhi teman","disayang teman","banyak teman","dipuji guru"],"Orang egois tidak disukai teman."],
+["Berkata kasar adalah mengucapkan kata-kata yang … .",["tidak sopan dan menyakiti hati","lembut","jujur","menyenangkan"],"Kata kasar menyakiti orang lain."],
+["Dampak negatif dari berkata kasar adalah … .",["menyakiti hati orang lain","disayang orang tua","membuat teman senang","mendapat pahala"],"Orang yang berkata kasar dijauhi teman."],
+["Berbohong adalah berkata … .",["tidak sesuai dengan kenyataan","sesuai kenyataan","dengan lembut","dengan sopan"],"Bohong atau dusta: tidak sesuai kenyataan."],
+["Lawan dari sikap berbohong adalah … .",["jujur","sombong","kikir","egois"],"Jujur berarti berkata benar."],
+["Nabi Nuh a.s. berdakwah kepada kaumnya selama … tahun.",["950","95","500","40"],"Nabi Nuh berdakwah selama 950 tahun."],
+["Benda yang dibuat oleh Nabi Nuh a.s. atas perintah Allah adalah … .",["kapal","rumah","jembatan","sumur"],"Nabi Nuh membuat kapal (bahtera) besar."],
+["Azab yang Allah turunkan kepada kaum Nabi Nuh a.s. adalah … .",["banjir besar","angin topan","gempa bumi","hujan batu"],"Kaum yang ingkar ditenggelamkan banjir besar."],
+["Sikap yang dapat dicontoh dari kisah Nabi Nuh a.s. adalah … .",["sabar dan taat kepada Allah","mudah menyerah","suka marah","sombong"],"Nabi Nuh sangat sabar dalam berdakwah."],
+["Hujan dan banjir besar pada zaman Nabi Nuh a.s. terjadi selama … .",["40 hari","4 hari","1 hari","7 hari"],"Hujan turun 40 hari 40 malam (ikuti juga keterangan buku pelajaranmu)."]
+];
+
+/* ---- Matematika: soal dibuat acak ---- */
+const BENDA=["⭐","🍎","🍊","⚽","🌸","🐟","🍬","🚗"];
+const CERITA_T=[["Ibu membeli telur {a} butir.\nKemudian Ibu membeli lagi {b} butir.","telur yang dibeli Ibu seluruhnya","butir"],["Di dalam keranjang terdapat {a} bola merah dan {b} bola biru.","bola di dalam keranjang","bola"],["Ayah memetik {a} mangga.\nPaman memetik {b} mangga.","mangga yang dipetik seluruhnya","mangga"],["Fatimah mempunyai {a} stiker.\nIa diberi lagi {b} stiker oleh kakak.","stiker Fatimah sekarang","stiker"]];
+const CERITA_K=[["Rahman mempunyai {a} kelereng.\nRahman memberikan {b} kelereng kepada Budi.","sisa kelereng Rahman","kelereng"],["Ibu membuat {a} kue.\nSebanyak {b} kue dimakan adik.","sisa kue Ibu","kue"],["Di kandang ada {a} ayam.\nSebanyak {b} ayam dijual Ayah.","sisa ayam di kandang","ayam"],["Aisyah mempunyai {a} permen.\nIa membagikan {b} permen kepada teman.","sisa permen Aisyah","permen"]];
+function tambahPair(){let a=R(11,58),b=R(11,38);while((a%10)+(b%10)>9)b=R(11,38);return[a,b]}
+function kurangPair(){let a=R(25,89),b=R(11,a-10);while((a%10)<(b%10))b=R(11,a-10);return[a,b]}
+const isi=(t,a,b)=>t.replace("{a}",a).replace("{b}",b);
+const ROW=[["🚲","Sepeda"],["🪑","Kursi"],["⚽","Bola"],["🌳","Pohon"],["🏠","Rumah"],["🚗","Mobil"]];
+const MAT=[
+()=>{const n=R(11,24),e=pick(BENDA);let h="";for(let i=0;i<n;i++){h+=e;if(i%10===9)h+="<br>"}return[`Perhatikan gambar berikut!\nBanyaknya benda pada gambar di atas adalah … .`,numOpts(n),"Hitung satu per satu. Setiap baris penuh berisi 10.",h]},
+()=>{const n=dua();const sw=(n%10)*10+Math.floor(n/10);return["Perhatikan gambar berikut!\nNama bilangan pada gambar di atas adalah … .",uniq([terbilang(n),terbilang(sw),terbilang(n>89?n-10:n+10),terbilang(n+1)]),`${n} dibaca ${terbilang(n)}.`,num(n)]},
+()=>{const n=dua();const sw=(n%10)*10+Math.floor(n/10);return[`Lambang bilangan ${terbilang(n)} adalah … .`,numOpts(n,[sw]),`${terbilang(n)} ditulis ${n}.`]},
+()=>{const n=dua(),p=Math.floor(n/10),s=n%10;return["Perhatikan gambar berikut!\nAngka yang menempati nilai puluhan adalah … .",uniq([p,s,n,p+s].map(String)),`${n} = ${p} puluhan + ${s} satuan.`,num(n)]},
+()=>{const n=dua(),p=Math.floor(n/10),s=n%10,k=R(0,1);return[`Perhatikan bilangan berikut!\nAngka ${k?p:s} pada bilangan di atas menempati nilai … .`,k?["puluhan","satuan","ratusan"]:["satuan","puluhan","ratusan"],`${n} = ${p} puluhan + ${s} satuan.`,num(n)]},
+()=>{const a=dua();let b=R(0,3)?dua():a;const c=a>b?">":a<b?"<":"=";return["Perhatikan bilangan berikut!\nTanda perbandingan yang paling tepat untuk membandingkan kedua bilangan tersebut adalah … .",[c,...[">","<","="].filter(x=>x!==c)].map(x=>x+(x===">"?" (lebih dari)":x==="<"?" (kurang dari)":" (sama dengan)")),`${a} ${c} ${b}`,num(a)+" … "+num(b)]},
+()=>{const l=lima(),m=Math.min(...l);return["Perhatikan bilangan pada gambar berikut!\nBilangan terkecil pada gambar jeruk di atas adalah … .",[m,...shuffle(l.filter(x=>x!==m)).slice(0,3)].map(String),"Lihat angka puluhan yang paling kecil dahulu.",l.map(x=>`<span class="it">🍊${num(x)}</span>`).join("")]},
+()=>{const l=lima(),m=Math.max(...l);return["Perhatikan bilangan pada gambar berikut!\nBilangan terbesar pada gambar apel di atas adalah … .",[m,...shuffle(l.filter(x=>x!==m)).slice(0,3)].map(String),"Lihat angka puluhan yang paling besar dahulu.",l.map(x=>`<span class="it">🍎${num(x)}</span>`).join("")]},
+()=>{const l=lima().slice(0,4),s=l.slice().sort((a,b)=>a-b);const o=uniq([s.join(", "),s.slice().reverse().join(", "),[s[1],s[0],s[2],s[3]].join(", "),[s[0],s[2],s[1],s[3]].join(", ")]);return["Perhatikan bilangan pada gambar!\nUrutan bilangan dari yang paling kecil adalah … .",o,"Urutkan dari yang nilainya paling kecil.",l.map(x=>`<span class="it">🍎${num(x)}</span>`).join("")]},
+()=>{const l=lima().slice(0,4),s=l.slice().sort((a,b)=>b-a);const o=uniq([s.join(", "),s.slice().reverse().join(", "),[s[1],s[0],s[2],s[3]].join(", "),[s[0],s[1],s[3],s[2]].join(", ")]);return["Perhatikan bilangan berikut!\nUrutan bilangan mulai dari yang terbesar adalah … .",o,"Urutkan dari yang nilainya paling besar.",l.map(num).join("")]},
+()=>{const st=pick([1,1,2,5,10]),a=R(11,40),i=R(1,3);const s=[0,1,2,3,4].map(k=>a+k*st);return["Perhatikan urutan bilangan pada gambar!\nBilangan yang tepat untuk melengkapi urutan tersebut adalah … .",numOpts(s[i],[s[i]+st,s[i]-st]),st===1?"Bilangan bertambah 1.":`Bilangan melompat ${st}.`,s.map((x,k)=>`<span class="it">🚃${num(k===i?"…":x)}</span>`).join("")]},
+()=>{const a=R(5,12);let b=R(5,12);const e=pick(BENDA),f=pick(BENDA.filter(x=>x!==e));const c=a>b?"Kelompok A":a<b?"Kelompok B":"Sama banyak";return["Perhatikan gambar!\nKelompok benda yang lebih banyak adalah … .",[c,...["Kelompok A","Kelompok B","Sama banyak"].filter(x=>x!==c)],`Kelompok A ada ${a}, kelompok B ada ${b}.`,`<span class="grp"><span class="lbl">Kelompok A</span>${e.repeat(a)}</span><span class="grp"><span class="lbl">Kelompok B</span>${f.repeat(b)}</span>`]},
+()=>{const l=lima().slice(0,3),m=l.indexOf(Math.max(...l)),n=["A","B","C"];return["Perhatikan gambar berikut!\nNilai bilangan terbesar terdapat pada truk … .",[n[m],...n.filter((_,i)=>i!==m)],`Bilangan terbesar adalah ${l[m]}.`,l.map((x,i)=>`<span class="it">🚚${num(x)}<span class="lbl">Truk ${n[i]}</span></span>`).join("")]},
+()=>{const a=R(12,58),b=R(3,9);return[`Hasil dari ${a} + ${b} adalah … .`,numOpts(a+b),`${a} + ${b} = ${a+b}`]},
+()=>{const[a,b]=tambahPair();return["Perhatikan penjumlahan susun berikut!\nHasil dari penjumlahan susun di atas adalah … .",numOpts(a+b,[a-b]),`Satuan: ${a%10} + ${b%10} = ${a%10+b%10}. Puluhan: ${Math.floor(a/10)} + ${Math.floor(b/10)} = ${Math.floor(a/10)+Math.floor(b/10)}.`,`<pre>${a}\n${b}\n────  +\n …</pre>`]},
+()=>{const a=R(11,26),b=R(3,13);return["Hitunglah tumpukan kubus berikut!\nJumlah tumpukan kubus di atas adalah … .",numOpts(a+b),`${a} + ${b} = ${a+b}. Satu batang berisi 10 kubus.`,kubusHTML(a)+" + "+kubusHTML(b)+" = …"]},
+()=>{const a=R(24,89),b=R(1,a%10||1);return[`Hasil dari ${a} − ${b} adalah … .`,numOpts(a-b,[a+b]),`${a} − ${b} = ${a-b}`]},
+()=>{const[a,b]=kurangPair();return["Perhatikan pengurangan susun berikut!\nHasil dari pengurangan susun di atas adalah … .",numOpts(a-b,[a+b]),`Satuan: ${a%10} − ${b%10} = ${a%10-b%10}. Puluhan: ${Math.floor(a/10)} − ${Math.floor(b/10)} = ${Math.floor(a/10)-Math.floor(b/10)}.`,`<pre>${a}\n${b}\n────  −\n …</pre>`]},
+()=>{const[a,b]=tambahPair(),c=pick(CERITA_T);return[`${isi(c[0],a,b)}\nKalimat matematika dari jumlah ${c[1]} adalah … .`,[`${a} + ${b} = ${a+b}`,`${a+b} − ${b} = ${a}`,`${a} + ${b} = ${a+b+10}`,`${a} + ${a} = ${a+a}`],"Kata ‘lagi’ atau ‘seluruhnya’ berarti dijumlahkan."]},
+()=>{const[a,b]=tambahPair(),c=pick(CERITA_T);return[`${isi(c[0],a,b)}\nJumlah ${c[1]} adalah … ${c[2]}.`,numOpts(a+b,[a-b]),`${a} + ${b} = ${a+b}. Jadi, jumlahnya ${a+b} ${c[2]}.`]},
+()=>{const[a,b]=kurangPair(),c=pick(CERITA_K);return[`${isi(c[0],a,b)}\nKalimat matematika yang sesuai dengan ${c[1]} adalah … .`,[`${a} − ${b} = ${a-b}`,`${a} + ${b} = ${a+b}`,`${a} − ${b} = ${a-b+10}`,`${b} + ${b} = ${b+b}`],"Kata ‘sisa’ berarti dikurangi."]},
+()=>{const[a,b]=kurangPair(),c=pick(CERITA_K);return[`${isi(c[0],a,b)}\nJadi, ${c[1]} adalah … ${c[2]}.`,numOpts(a-b,[a+b]),`${a} − ${b} = ${a-b}. Jadi, sisanya ${a-b} ${c[2]}.`]},
+()=>{const n=["segitiga","persegi","persegi panjang","lingkaran","segi lima"],c=pick(n);return["Perhatikan gambar berikut!\nNama bangun datar di atas adalah … .",[c,...shuffle(n.filter(x=>x!==c)).slice(0,3)],`Bangun itu adalah ${c}.`,datar(c,pick([C1,C2,C3,C4]),110)]},
+()=>{const t=pick([["segitiga",3],["persegi",4],["persegi panjang",4],["segi lima",5],["segi enam",6]]);return[`Bangun datar ${t[0]} memiliki sisi sebanyak … .`,uniq([t[1],3,4,5,6,2]).slice(0,4).map(String),`${t[0]} memiliki ${t[1]} sisi.`,datar(t[0],C2,90)]},
+()=>{const t=pick([[`<svg class="shape" width="130" height="130" viewBox="0 0 100 100"><polygon points="50,6 94,46 6,46" fill="${C1}" stroke="#222" stroke-width="2.5"/><rect x="16" y="46" width="68" height="48" fill="${C3}" stroke="#222" stroke-width="2.5"/></svg>`,"rumah","segitiga dan persegi panjang","Atap berbentuk segitiga, dinding berbentuk persegi panjang."],[`<svg class="shape" width="130" height="130" viewBox="0 0 100 100"><polygon points="28,44 72,44 50,96" fill="${C3}" stroke="#222" stroke-width="2.5"/><circle cx="50" cy="28" r="22" fill="${C5}" stroke="#222" stroke-width="2.5"/></svg>`,"es krim","lingkaran dan segitiga","Es berbentuk lingkaran, cone berbentuk segitiga."],[`<svg class="shape" width="150" height="110" viewBox="0 0 120 90"><rect x="6" y="30" width="108" height="34" fill="${C2}" stroke="#222" stroke-width="2.5"/><circle cx="32" cy="70" r="13" fill="#444" stroke="#222" stroke-width="2.5"/><circle cx="88" cy="70" r="13" fill="#444" stroke="#222" stroke-width="2.5"/></svg>`,"gerbong","persegi panjang dan lingkaran","Badan gerbong persegi panjang, roda lingkaran."]]);const all=["segitiga dan persegi panjang","lingkaran dan segitiga","persegi panjang dan lingkaran","segi lima dan lingkaran"];return[`Perhatikan gambar ${t[1]} berikut!\nGambar di atas tersusun dari bangun datar … .`,[t[2],...all.filter(x=>x!==t[2])],t[3],t[0]]},
+()=>{const t=pick([[`<svg class="shape" width="200" height="90" viewBox="0 0 200 90"><rect x="6" y="20" width="50" height="50" fill="${C1}" stroke="#222" stroke-width="2.5"/><rect x="62" y="20" width="50" height="50" fill="${C1}" stroke="#222" stroke-width="2.5"/></svg>`,"Dua persegi yang sama besar disusun berdampingan.","persegi panjang"],[`<svg class="shape" width="120" height="110" viewBox="0 0 110 100"><polygon points="8,90 8,10 88,90" fill="${C4}" stroke="#222" stroke-width="2.5"/><polygon points="14,6 94,6 94,86" fill="${C2}" stroke="#222" stroke-width="2.5"/></svg>`,"Dua segitiga siku-siku yang sama besar disatukan pada sisi miringnya.","persegi"]]);return[`${t[1]}\nBangun datar baru yang terbentuk adalah … .`,[t[2],...["persegi panjang","persegi","lingkaran","segitiga"].filter(x=>x!==t[2])],`Gabungannya membentuk ${t[2]}.`,t[0]]},
+()=>{const non=shuffle(["lingkaran","oval"]),sb=pick(["segi lima","segi enam","segitiga"]);const arr=shuffle([non[0],non[1],sb]);const i=arr.indexOf(sb)+1;return["Perhatikan gambar berikut!\nContoh segi banyak yaitu nomor … .",[String(i),...[1,2,3].filter(x=>x!==i).map(String)],"Segi banyak memiliki sisi-sisi lurus dan sudut.",arr.map((x,k)=>`<span class="it">${datar(x,[C1,C2,C4][k],80)}<span class="lbl">${k+1}</span></span>`).join("")]},
+()=>{const n=["kubus","balok","tabung","bola","kerucut"],c=pick(n);return["Perhatikan gambar berikut!\nNama bangun ruang di atas yaitu … .",[c,...shuffle(n.filter(x=>x!==c)).slice(0,3)],`Bangun ruang itu adalah ${c}.`,ruang(c)]},
+()=>{const t=pick([["⚽","Bola sepak","bola"],["🎲","Dadu","kubus"],["🥫","Kaleng susu","tabung"],["🧱","Batu bata","balok"],["🍊","Jeruk","bola"],["🥁","Drum","tabung"]]);return["Perhatikan gambar berikut!\nBenda di atas memiliki bentuk bangun ruang … .",[t[2],...shuffle(["kubus","balok","tabung","bola","kerucut"].filter(x=>x!==t[2])).slice(0,3)],`${t[1]} berbentuk ${t[2]}.`,`<span style="font-size:64px">${t[0]}</span><span class="lbl">${t[1]}</span>`]},
+()=>{const t=pick([["bola","⚽ bola sepak dan 🍊 jeruk",["🎲 dadu dan ⚽ bola sepak","🥫 kaleng dan 🍊 jeruk","🧱 batu bata dan 🥁 drum"]],["tabung","🥫 kaleng dan 🥁 drum",["🎲 dadu dan 🥫 kaleng","⚽ bola dan 🥁 drum","🧱 batu bata dan 🍊 jeruk"]],["balok","🧱 batu bata dan 📕 buku tebal",["⚽ bola dan 📕 buku tebal","🥫 kaleng dan 🧱 batu bata","🍊 jeruk dan 🥁 drum"]]]);return[`Sepasang benda yang bentuknya sama-sama menyerupai ${t[0]} adalah … .`,[t[1],...t[2]],`Keduanya berbentuk ${t[0]}.`]},
+()=>{const r=shuffle(ROW).slice(0,3),k=R(0,1);const v=r.map(x=>`<span class="it" style="font-size:44px">${x[0]}<span class="lbl">${x[1]}</span></span>`).join("");const a=k?r[0]:r[2],b=r[1],c=k?"kiri":"kanan";return[`Perhatikan gambar berikut!\n${a[1]} terletak di sebelah … ${b[1].toLowerCase()}.`,[c,k?"kanan":"kiri","atas","bawah"],`${a[1]} ada di sebelah ${c} ${b[1].toLowerCase()}.`,v]},
+()=>{const r=shuffle(ROW).slice(0,3);const v=r.map(x=>`<span class="it" style="font-size:44px">${x[0]}<span class="lbl">${x[1]}</span></span>`).join("");const o=ROW.filter(x=>!r.includes(x));return[`Perhatikan gambar berikut!\nBenda yang berada di antara ${r[0][1].toLowerCase()} dan ${r[2][1].toLowerCase()} adalah … .`,[r[1][1],r[0][1],r[2][1],o[0][1]],`${r[1][1]} ada di tengah.`,v]},
+()=>{const t=pick([["📚","Buku","🐈","Kucing"],["🧢","Topi","⚽","Bola"],["🍎","Apel","👟","Sepatu"]]),k=R(0,1);const v=`<span style="font-size:44px">${t[0]}</span><div style="height:12px;width:150px;margin:0 auto;background:${C1};border:2px solid #222;border-radius:4px"></div><span class="lbl">meja</span><span style="font-size:44px">${t[2]}</span>`;return[`Perhatikan gambar berikut!\n${k?t[1]:t[3]} berada di … meja.`,[k?"atas":"bawah",k?"bawah":"atas","kiri","kanan"],`${t[1]} di atas meja, ${t[3].toLowerCase()} di bawah meja.`,v]},
+()=>{const s=shuffle(["🔺","🟦","🟡","⭐","💚"]),p=pick([[0,1],[0,0,1],[0,1,2],[0,1,1]]);const seq=[];for(let i=0;i<p.length*2+R(1,p.length-1||1);i++)seq.push(s[p[i%p.length]]);const nx=s[p[seq.length%p.length]];return["Perhatikan pola gambar berikut!\nGambar berikutnya yang sesuai pola yaitu … .",[nx,...s.filter(x=>x!==nx).slice(0,3)],"Perhatikan urutan gambar yang berulang.",seq.join(" ")+" <b>…</b>"]},
+()=>{const s=shuffle(["🔺","🟦","🟡","⭐","💚"]),p=pick([[0,1],[0,1,2],[0,0,1]]);const seq=[];for(let i=0;i<p.length*3;i++)seq.push(s[p[i%p.length]]);const h=R(p.length,seq.length-2),ans=seq[h];seq[h]="<b>…</b>";return["Perhatikan pola gambar berikut!\nGambar yang tepat untuk mengisi bagian yang kosong adalah … .",[ans,...s.filter(x=>x!==ans).slice(0,3)],"Perhatikan urutan gambar yang berulang.",seq.join(" ")]}
+];
+
+/* ---- Numerasi (berhitung cepat sampai 20) ---- */
+const NUM=[
+()=>{const a=R(1,9),b=R(1,9);return[`${a} + ${b} = … .`,numOpts(a+b),`${a} + ${b} = ${a+b}`]},
+()=>{const a=R(10,17),b=R(1,20-a);return[`${a} + ${b} = … .`,numOpts(a+b),`${a} + ${b} = ${a+b}`]},
+()=>{const a=R(6,9),b=R(5,9);return[`${a} + ${b} = … .`,numOpts(a+b),`${a} + ${b} = ${a+b}`]},
+()=>{const a=R(2,10),b=R(1,a-1);return[`${a} − ${b} = … .`,numOpts(a-b),`${a} − ${b} = ${a-b}`]},
+()=>{const a=R(11,20),b=R(1,9);return[`${a} − ${b} = … .`,numOpts(a-b),`${a} − ${b} = ${a-b}`]},
+()=>{const a=R(12,20),b=R(10,a-1);return[`${a} − ${b} = … .`,numOpts(a-b),`${a} − ${b} = ${a-b}`]}
+];
+
+/* ---- Literasi membaca: teks + 5 pertanyaan (apa, kapan, siapa, mengapa, bagaimana) ---- */
+const LIT=[
+{t:"<b>Kerja Bakti di Hari Minggu</b><br>Pada hari Minggu pagi, Umar dan Ayah mengikuti kerja bakti di kampung. Mereka membersihkan selokan yang penuh sampah. Selokan dibersihkan agar air mengalir lancar dan tidak banjir. Umar mengumpulkan sampah dengan sapu dan memasukkannya ke karung. Setelah selesai, kampung menjadi bersih dan semua warga merasa senang.",
+ q:[["Apa kegiatan yang diikuti Umar dan Ayah?",["kerja bakti","lomba lari","berbelanja","memancing"],"Mereka mengikuti kerja bakti di kampung."],["Kapan kerja bakti dilakukan?",["hari Minggu pagi","hari Senin sore","hari Jumat siang","hari Sabtu malam"],"Pada hari Minggu pagi."],["Siapa yang mengikuti kerja bakti bersama Umar?",["Ayah","Ibu","Kakek","Paman"],"Umar bersama Ayah."],["Mengapa selokan dibersihkan?",["agar air mengalir lancar dan tidak banjir","agar bisa untuk berenang","agar ikan bertambah banyak","agar selokan menjadi dalam"],"Supaya air lancar dan tidak banjir."],["Bagaimana cara Umar mengumpulkan sampah?",["dengan sapu lalu dimasukkan ke karung","dengan membakarnya","dengan membuangnya ke sungai","dengan menendangnya"],"Umar menyapu dan memasukkannya ke karung."]]},
+{t:"<b>Bekal Sehat Aisyah</b><br>Setiap pagi sebelum berangkat sekolah, Ibu menyiapkan bekal untuk Aisyah. Bekal Aisyah berisi nasi, telur, sayur bayam, dan buah pisang. Aisyah membawa bekal dari rumah karena makanan buatan Ibu bersih dan bergizi. Sebelum makan, Aisyah mencuci tangan dengan sabun lalu berdoa. Aisyah menghabiskan bekalnya dengan gembira.",
+ q:[["Apa isi bekal Aisyah?",["nasi, telur, sayur bayam, dan pisang","roti dan permen","mi goreng dan kerupuk","es krim dan cokelat"],"Nasi, telur, sayur bayam, dan buah pisang."],["Kapan Ibu menyiapkan bekal?",["setiap pagi sebelum berangkat sekolah","malam hari sebelum tidur","siang hari sepulang sekolah","sore hari"],"Setiap pagi sebelum Aisyah berangkat sekolah."],["Siapa yang menyiapkan bekal Aisyah?",["Ibu","Ayah","Kakak","Nenek"],"Ibu yang menyiapkan."],["Mengapa Aisyah membawa bekal dari rumah?",["karena makanan buatan Ibu bersih dan bergizi","karena tidak punya uang","karena disuruh teman","karena kantin tutup"],"Makanan dari rumah bersih dan bergizi."],["Bagaimana cara Aisyah bersiap sebelum makan?",["mencuci tangan dengan sabun lalu berdoa","langsung makan","bermain dahulu","mengelap tangan di baju"],"Cuci tangan pakai sabun, lalu berdoa."]]},
+{t:"<b>Menyeberang Jalan</b><br>Sepulang sekolah pada siang hari, Yusuf dan Kak Hamzah akan menyeberang jalan raya. Mereka berjalan menuju zebra cross di depan sekolah. Mereka menyeberang di zebra cross karena di sana lebih aman bagi pejalan kaki. Yusuf menunggu sejenak, menengok ke kanan, ke kiri, lalu ke kanan lagi. Setelah jalan sepi, mereka menyeberang dengan tertib.",
+ q:[["Apa yang akan dilakukan Yusuf dan Kak Hamzah?",["menyeberang jalan raya","bermain bola","membeli es","naik sepeda"],"Mereka akan menyeberang jalan raya."],["Kapan mereka menyeberang jalan?",["siang hari sepulang sekolah","pagi hari sebelum sekolah","malam hari","sore hari setelah mengaji"],"Sepulang sekolah pada siang hari."],["Siapa yang menyeberang bersama Yusuf?",["Kak Hamzah","Ayah","Pak Guru","Pak Polisi"],"Yusuf bersama Kak Hamzah."],["Mengapa mereka menyeberang di zebra cross?",["karena lebih aman bagi pejalan kaki","karena lebih dekat ke warung","karena jalannya menurun","karena disuruh teman"],"Zebra cross adalah tempat menyeberang yang aman."],["Bagaimana cara Yusuf sebelum menyeberang?",["menunggu sejenak lalu menengok kanan, kiri, dan kanan lagi","langsung berlari","menutup mata","bermain HP"],"Itulah langkah 4T."]]}
+];
+
+const SUBJECTS=[
+ {id:"pp",name:"Pendidikan Pancasila",pool:PP,ico:["🏁","🍭"],n:10},
+ {id:"bin",name:"Bahasa Indonesia",pool:BIN,ico:["🏍️","🧁"],n:10},
+ {id:"mat",name:"Matematika",pool:MAT,ico:["🏆","🍩"],n:10},
+ {id:"fik",name:"Fikih",pool:FIK,ico:["🕌","🕌"],n:10},
+ {id:"qh",name:"Al-Qur'an Hadis",pool:QH,ico:["📖","📖"],n:10},
+ {id:"aa",name:"Akidah Akhlak",pool:AA,ico:["🌙","🌙"],n:10},
+ {id:"num",name:"Numerasi: Berhitung Cepat",pool:NUM,ico:["⏱️","🍬"],n:10,gen:true,note:"Penjumlahan dan pengurangan sampai 20"},
+ {id:"lit",name:"Literasi: Membaca",pool:LIT,ico:["📰","📚"],n:5,sets:true,note:"Baca teks, lalu jawab 5 pertanyaan"}
+];
+const WORLD={
+ moto:{name:"MotoGP",unit:"Sirkuit",runner:"🏍️",goal:"🏁",yes:["Gas pol! Benar!","Masyaallah, tepat!","Mantap, melesat!"],no:"Belum tepat, ayo coba lagi nanti",ranks:[[0,"Pembalap Pemula"],[200,"Pembalap Lincah"],[500,"Pembalap Hebat"],[1000,"Juara Podium"],[2000,"Juara Dunia"]],pt:"⚡"},
+ candy:{name:"Candy World",unit:"Pulau",runner:"🦋",goal:"🍰",yes:["Manis sekali! Benar!","Masyaallah, tepat!","Hebat, dapat permen!"],no:"Belum tepat, ayo coba lagi nanti",ranks:[[0,"Peri Gula"],[200,"Putri Permen"],[500,"Putri Cokelat"],[1000,"Bintang Pelangi"],[2000,"Ratu Candy World"]],pt:"🍬"}
+};
+
+/* ============ SIMPAN PROGRES ============ */
+const KEY="asas2-save-v1";
+let S={profiles:{},active:null,sound:true,gone:[]};
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.profiles)S=Object.assign(S,j)}catch(e){}}
+function mergeIn(o){if(!o||!o.profiles)return;S.gone=uniq([...(S.gone||[]),...(o.gone||[])]);
+  for(const id in o.profiles){const r=o.profiles[id],l=S.profiles[id];if(!l){S.profiles[id]=r;continue}
+    l.points=Math.max(l.points||0,r.points||0);if((r.t||0)>(l.t||0)){l.theme=r.theme;l.name=r.name;l.t=r.t}
+    for(const k in r.subj||{}){const a=l.subj[k]||(l.subj[k]={best:0,stars:0,plays:0,ok:[]}),b=r.subj[k];a.best=Math.max(a.best,b.best||0);a.stars=Math.max(a.stars,b.stars||0);a.plays=Math.max(a.plays,b.plays||0);a.ok=uniq([...(a.ok||[]),...(b.ok||[])])}}
+  for(const id of S.gone)delete S.profiles[id];if(!S.profiles[S.active])S.active=Object.keys(S.profiles)[0]||null}
+let cloudRef=null,cloudTimer=null,cloudBusy=false,cloudOn=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(cloudRef){clearTimeout(cloudTimer);cloudTimer=setTimeout(pushCloud,1500)}}
+async function pushCloud(){if(!cloudRef||cloudBusy)return;cloudBusy=true;try{await cloudRef.set({json:JSON.stringify(S),t:Date.now()})}catch(e){}cloudBusy=false}
+async function initCloud(){try{if(!window.claude||!window.claude.use)return;const[db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;const ref=db.doc("data/users/"+id+"/save");const snap=await ref.get();
+  if(snap.exists){try{mergeIn(JSON.parse(snap.data().json))}catch(e){}}
+  cloudRef=ref;cloudOn=true;save();if(view==="home"||view==="start")render()}catch(e){}}
+const prof=()=>S.profiles[S.active];
+const theme=()=>(prof()&&prof().theme)||"moto";
+const W=()=>WORLD[theme()];
+function exportCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function importCode(c){const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));mergeIn(o);if(!S.active)S.active=Object.keys(S.profiles)[0]||null;save()}
+
+/* ============ SUARA ============ */
+let AC=null;
+function beep(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
+
+/* ============ TAMPILAN ============ */
+let view="start",G=null,draftTheme="moto";
+const app=$("#app");
+function setWorld(t){document.documentElement.dataset.world=t}
+function starsHTML(n){return `<span class="stars" aria-label="${n} dari 3 bintang">`+[1,2,3].map(i=>`<i class="${i<=n?"on":""}">⭐</i>`).join("")+"</span>"}
+function rank(p){let r=W().ranks[0][1];for(const[x,n]of W().ranks)if(p>=x)r=n;return r}
+function poolSize(s){return s.sets?s.pool.length*5:s.pool.length}
+
+function render(){
+  if(view!=="start"&&!prof())view="start";
+  setWorld(view==="start"?draftTheme:theme());
+  ({start:renderStart,home:renderHome,quiz:renderQuiz,result:renderResult})[view]();
+}
+function renderStart(){
+  const list=Object.entries(S.profiles);
+  app.innerHTML=`<div class="card hero"><div class="logo">${draftTheme==="moto"?"🏍️🏁":"🍭🧁"}</div><p class="tag muted">SD Islam Hidayatullah · Kelas 2 · Semester 1</p><h1>Petualangan ASAS</h1><p>Assalamu‘alaikum! Ayo berlatih Asesmen Sumatif Akhir Semester sambil bermain.</p><div class="stripe"></div></div>
+  ${list.length?`<div class="card"><h3>Lanjutkan bermain</h3><div class="chips" style="margin-top:10px">${list.map(([id,p])=>`<button class="chip" data-go="${id}">${p.theme==="candy"?"🍭":"🏍️"} ${esc(p.name)} · ${p.points||0} poin</button>`).join("")}</div></div>`:""}
+  <div class="card" style="display:flex;flex-direction:column;gap:14px"><h2>Pemain baru</h2>
+   <div><label for="nama">Siapa namamu?</label><input type="text" id="nama" maxlength="20" placeholder="Tulis namamu di sini" autocomplete="off" style="margin-top:6px"></div>
+   <div><label>Pilih duniamu</label><div class="worlds" style="margin-top:6px">
+    <button class="world moto" data-w="moto" aria-pressed="${draftTheme==="moto"}"><span class="big">🏍️</span><b>MotoGP</b><span class="tag">Muslim</span><span>Pacu motormu sampai garis finis!</span></button>
+    <button class="world candy" data-w="candy" aria-pressed="${draftTheme==="candy"}"><span class="big">🍭</span><b>Candy World</b><span class="tag">Muslimah</span><span>Kumpulkan permen di negeri manis!</span></button></div></div>
+   <button class="btn" id="mulai">Bismillah, mulai!</button><p class="small muted" id="err" role="alert"></p></div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" id="sinkron">Pindahkan progres antar-perangkat</button></div>`;
+  app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const v=$("#nama").value;draftTheme=b.dataset.w;render();$("#nama").value=v});
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{S.active=b.dataset.go;save();view="home";render()});
+  $("#mulai").onclick=()=>{const n=$("#nama").value.trim();if(!n){$("#err").textContent="Tulis namamu dahulu, ya.";$("#nama").focus();return}
+    const id="p"+Date.now().toString(36);S.profiles[id]={name:n,theme:draftTheme,points:0,subj:{},t:Date.now()};S.active=id;save();beep([[523,.12],[784,.2]]);view="home";render()};
+  $("#sinkron").onclick=openSync;
+}
+function renderHome(){
+  const p=prof(),w=W(),ti=theme()==="moto"?0:1;
+  const tot=SUBJECTS.reduce((a,s)=>a+((p.subj[s.id]||{}).stars||0),0);
+  app.innerHTML=`<div class="top"><div><p class="tag muted">${w.name} · ${esc(rank(p.points))}</p><h2>Assalamu‘alaikum, ${esc(p.name)}!</h2></div>
+   <div class="row"><span class="pill">${w.pt} ${p.points} poin</span><span class="pill">⭐ ${tot}/${SUBJECTS.length*3}</span>
+   <button class="iconbtn" id="snd" aria-label="Suara">${S.sound?"🔊":"🔇"}</button><button class="iconbtn" id="menu" aria-label="Pengaturan">⚙️</button></div></div>
+  <div class="stripe"></div>
+  <p class="muted">Pilih ${w.unit.toLowerCase()} untuk berlatih. Setiap putaran berisi soal yang diacak dari materi ASAS.</p>
+  <div class="grid">${SUBJECTS.map((s,i)=>{const d=p.subj[s.id]||{};const m=Math.min((d.ok||[]).length,poolSize(s)),pc=Math.round(m/poolSize(s)*100);
+    return `<button class="subj" data-s="${s.id}"><span class="no">${w.unit} ${i+1}</span><span class="ico">${s.ico[ti]}</span><span class="nm">${s.name}</span>${starsHTML(d.stars||0)}
+    ${s.gen?`<span class="small muted">${s.note}</span>`:`<div class="bar" aria-hidden="true"><span style="width:${pc}%"></span></div><span class="small muted">${m} dari ${poolSize(s)} soal sudah dikuasai</span>`}
+    <span class="small muted">${d.plays?`Skor terbaik ${d.best}/${s.n} · ${d.plays} kali main`:"Belum dimainkan"}</span></button>`}).join("")}</div>
+  <p class="small muted center">${cloudOn?"☁️ Progres tersimpan di akun dan di perangkat ini.":"💾 Progres tersimpan otomatis di perangkat ini."}</p>`;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>startQuiz(b.dataset.s));
+  $("#snd").onclick=()=>{S.sound=!S.sound;save();render()};
+  $("#menu").onclick=openMenu;
+}
+function build(item){const a=typeof item==="function"?item():item;const correct=a[1][0];return{q:a[0],opts:shuffle(uniq(a[1])),correct,exp:a[2]||"",vis:a[3]||""}}
+function startQuiz(id){
+  const s=SUBJECTS.find(x=>x.id===id),p=prof(),d=p.subj[id]||(p.subj[id]={best:0,stars:0,plays:0,ok:[]});d.ok=d.ok||[];
+  let qs=[];
+  if(s.sets){const order=shuffle(s.pool.map((_,i)=>i)).sort((a,b)=>setDone(d,a)-setDone(d,b));const k=order[0],set=s.pool[k];
+    qs=set.q.map((q,i)=>Object.assign(build(q),{vis:`<div class="passage">${set.t}</div>`,key:k*5+i}))}
+  else{const idx=shuffle(s.pool.map((_,i)=>i));const fresh=idx.filter(i=>!d.ok.includes(i)),old=idx.filter(i=>d.ok.includes(i));
+    let chosen=[...fresh,...old].slice(0,s.n);if(s.gen){chosen=[];for(let i=0;i<s.n;i++)chosen.push(i<5?R(0,2):R(3,5))}
+    qs=shuffle(chosen).map(i=>Object.assign(build(s.pool[i]),{key:i}))}
+  G={s,qs,i:0,score:0,combo:0,gained:0,wrong:[],answered:null};view="quiz";render();window.scrollTo(0,0)}
+function setDone(d,k){return [0,1,2,3,4].filter(i=>d.ok.includes(k*5+i)).length}
+function renderQuiz(){
+  const q=G.qs[G.i],w=W(),n=G.qs.length,pct=G.score/n*100,isAr=/[؀-ۿ]/.test(q.opts.join(""));
+  app.innerHTML=`<div class="top"><button class="btn ghost" id="keluar">← Keluar</button><span class="pill">${w.pt} ${G.gained} poin</span></div>
+  <div class="trackbox" aria-label="Kemajuan: ${G.score} benar"><div class="trackline"></div><div class="trackfill" style="width:${pct}%"></div><span class="finish">${w.goal}</span><div class="runner" style="left:${Math.max(4,Math.min(pct,94))}%"><span>${w.runner}</span></div></div>
+  <div class="card qcard"><span class="qno">${esc(G.s.name)} · Soal ${G.i+1} dari ${n}</span>
+   ${q.vis?`<div class="visual">${q.vis}</div>`:""}
+   <div class="qtext"${/[؀-ۿ]/.test(q.q)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:26px;line-height:1.9"':""}>${esc(q.q)}</div>
+   <div class="opts">${q.opts.map((o,i)=>`<button class="opt${isAr&&/[؀-ۿ]/.test(o)?" ar":""}" data-o="${i}"><span class="k">${"ABCD"[i]}</span><span class="t">${esc(o)}</span></button>`).join("")}</div>
+   <div id="fb"></div></div>`;
+  $("#keluar").onclick=()=>{view="home";render()};
+  app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+}
+function answer(i){
+  const q=G.qs[G.i],w=W(),ok=q.opts[i]===q.correct,p=prof(),d=p.subj[G.s.id];
+  app.querySelectorAll("[data-o]").forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.correct)b.classList.add("right");else if(k===i)b.classList.add("wrong")});
+  if(ok){G.score++;G.combo++;const pts=10+(G.combo>=3?5:0);G.gained+=pts;p.points+=pts;if(!G.s.gen&&!d.ok.includes(q.key))d.ok.push(q.key);beep([[660,.1],[880,.18]]);
+    const n=G.qs.length,pct=G.score/n*100;$(".trackfill").style.width=pct+"%";$(".runner").style.left=Math.max(4,Math.min(pct,94))+"%";app.querySelector(".pill").textContent=`${w.pt} ${G.gained} poin`}
+  else{G.combo=0;G.wrong.push(q);beep([[220,.25]]);app.querySelector(".qcard").classList.add("shake")}
+  p.t=Date.now();save();
+  const last=G.i===G.qs.length-1;
+  $("#fb").innerHTML=`<div class="fb pop ${ok?"":"no"}"><b>${ok?esc(pick(w.yes))+(G.combo>=3?" Beruntun "+G.combo+"× (+5)":""):esc(w.no)}</b>${ok?"":`<span>Jawaban yang benar: <strong${/[؀-ۿ]/.test(q.correct)?' style="font-family:\'Noto Naskh Arabic\',serif;font-size:24px"':""}>${esc(q.correct)}</strong></span>`}<span>${esc(q.exp)}</span>
+   <div><button class="btn" id="next">${last?"Lihat hasil":"Lanjut →"}</button></div></div>`;
+  const nb=$("#next");nb.onclick=()=>{if(last)finish();else{G.i++;render();window.scrollTo(0,0)}};nb.focus({preventScroll:true});nb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function finish(){
+  const p=prof(),d=p.subj[G.s.id],n=G.qs.length,r=G.score/n;
+  G.stars=r>=.9?3:r>=.7?2:r>=.5?1:0;d.plays=(d.plays||0)+1;d.best=Math.max(d.best||0,G.score);d.stars=Math.max(d.stars||0,G.stars);
+  if(G.stars===3){p.points+=20;G.gained+=20}p.t=Date.now();save();
+  beep(G.stars?[[523,.12],[659,.12],[784,.12],[1047,.3]]:[[392,.2],[330,.3]]);view="result";render();window.scrollTo(0,0)}
+function renderResult(){
+  const w=W(),n=G.qs.length;
+  const msg=G.stars===3?"Masyaallah, luar biasa!":G.stars===2?"Alhamdulillah, hebat!":G.stars===1?"Alhamdulillah, terus berlatih ya!":"Tetap semangat, ayo coba lagi!";
+  app.innerHTML=`<div class="card hero"><div class="logo">${G.stars?w.goal+w.runner:"💪"}</div><h1>${msg}</h1><div class="bigstars">${starsHTML(G.stars)}</div>
+   <p style="font-size:22px;font-weight:900">${G.score} dari ${n} benar</p><p class="muted">${esc(G.s.name)} · +${G.gained} poin${G.stars===3?" (termasuk bonus 20)":""}</p>
+   <div class="row" style="justify-content:center"><button class="btn" id="lagi">Main lagi</button><button class="btn ghost" id="pulang">Pilih pelajaran</button></div></div>
+  ${G.wrong.length?`<div class="card"><h3>Ayo pelajari lagi</h3><div class="review" style="margin-top:10px">${G.wrong.map(q=>`<div>${esc(q.q)}\n<b>Jawaban: ${esc(q.correct)}</b></div>`).join("")}</div></div>`:""}`;
+  $("#lagi").onclick=()=>startQuiz(G.s.id);$("#pulang").onclick=()=>{view="home";render()};
+}
+/* ---- jendela pengaturan ---- */
+const modal=$("#modal");
+function closeModal(){modal.hidden=true;modal.innerHTML=""}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+function openMenu(){
+  const p=prof();modal.hidden=false;
+  modal.innerHTML=`<div class="card"><h2>Pengaturan</h2>
+   <button class="btn ghost" id="m-tema">Ganti dunia ke ${p.theme==="moto"?"🍭 Candy World":"🏍️ MotoGP"}</button>
+   <button class="btn ghost" id="m-ganti">Ganti pemain</button>
+   <button class="btn ghost" id="m-sync">Pindahkan progres antar-perangkat</button>
+   <button class="btn ghost" id="m-hapus">Hapus pemain ini</button><p class="small muted" id="m-info"></p>
+   <button class="btn" id="m-tutup">Tutup</button></div>`;
+  $("#m-tema").onclick=()=>{p.theme=p.theme==="moto"?"candy":"moto";p.t=Date.now();save();closeModal();render()};
+  $("#m-ganti").onclick=()=>{closeModal();view="start";draftTheme=theme();render()};
+  $("#m-sync").onclick=openSync;
+  let sure=false;$("#m-hapus").onclick=()=>{if(!sure){sure=true;$("#m-info").textContent="Semua progres "+p.name+" akan hilang. Tekan sekali lagi untuk menghapus.";return}
+    S.gone.push(S.active);delete S.profiles[S.active];S.active=null;save();closeModal();view="start";render()};
+  $("#m-tutup").onclick=closeModal;
+}
+function openSync(){
+  modal.hidden=false;
+  modal.innerHTML=`<div class="card"><h2>Pindahkan progres</h2>
+   <p class="small">Progres tersimpan otomatis di perangkat ini. Untuk melanjutkan di HP, tablet, atau laptop lain, salin kode di bawah lalu tempel di perangkat tersebut.</p>
+   <label for="kode-out">Kode progres perangkat ini</label><textarea id="kode-out" readonly></textarea>
+   <button class="btn ghost" id="salin">Salin kode</button>
+   <label for="kode-in">Tempel kode dari perangkat lain</label><textarea id="kode-in" placeholder="Tempel kode di sini"></textarea>
+   <button class="btn ghost" id="muat">Muat progres</button><p class="small" id="s-info" role="status"></p>
+   <button class="btn" id="s-tutup">Tutup</button></div>`;
+  $("#kode-out").value=exportCode();
+  $("#salin").onclick=async()=>{const t=$("#kode-out");try{await navigator.clipboard.writeText(t.value);$("#s-info").textContent="Kode tersalin."}catch(e){t.focus();t.select();$("#s-info").textContent="Tekan lama lalu pilih Salin."}};
+  $("#muat").onclick=()=>{try{importCode($("#kode-in").value);$("#s-info").textContent="Progres berhasil dimuat.";$("#kode-out").value=exportCode();view=prof()?"home":"start";render()}catch(e){$("#s-info").textContent="Kode tidak dikenali. Pastikan kode disalin seluruhnya."}};
+  $("#s-tutup").onclick=closeModal;
+}
+/* ============ MULAI ============ */
+load();
+if(prof()){view="home"}else{draftTheme="moto"}
+render();
+initCloud();
+</script>
